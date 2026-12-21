@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>평택 테라스 월세</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --red: #C22F28;
+  --amber: #9A5800;
+  --green: #1B7A43;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF8A80;
+    --amber: #F5B65B;
+    --green: #6FD99A;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 15px;
+  line-height: 1.45;
+}
+button, input, select { font: inherit; color: inherit; }
+.glyph { width: 20px; height: 20px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+}
+.head h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.head .sub { margin: 4px 0 0; font-size: 13px; color: var(--quiet); }
+
+.summary {
+  margin-top: 14px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.summary .cond { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.summary .cond2 { margin: 0; font-size: 14px; line-height: 1.4; }
+.summary .cap { margin: 6px 0 0; font-size: 12px; color: var(--quiet); }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 14px -16px 0;
+  padding: 2px 16px 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.chip .n { font-size: 12px; color: var(--quiet); }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .n { color: var(--on-key); opacity: .72; }
+.chip:active { transform: scale(.97); }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 1180px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.card[hidden] { display: none; }
+
+.top { display: flex; align-items: flex-start; gap: 10px; }
+.top .who { flex: 1 1 auto; min-width: 0; }
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.addr { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+
+.fav {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 66px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.fav .glyph { width: 18px; height: 18px; }
+.fav[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.fav:active { transform: scale(.97); }
+
+.price-wrap { display: flex; flex-direction: column; gap: 2px; }
+.price {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.price .slash { color: var(--quiet); font-weight: 500; margin: 0 2px; }
+.price .unit { font-size: 60%; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+.price-cap { margin: 0; font-size: 12px; color: var(--quiet); }
+
+.meta { margin: 0; font-size: 14px; line-height: 1.5; }
+.meta .dot { color: var(--faint); margin: 0 3px; }
+
+.flags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  line-height: 1.2;
+}
+.drive {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  line-height: 1.3;
+}
+.drive .glyph { width: 16px; height: 16px; }
+.drive.warn { color: var(--amber); }
+.tag.warn { color: var(--red); }
+.tag.new { background: var(--key); color: var(--on-key); }
+
+.gallery-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 760px) {
+  .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.photo-grid .photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1B1D22;
+  display: block;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.photo-grid .photo:active { transform: scale(.97); }
+.photo-grid .photo img {
+  position: absolute;
+  max-width: none;
+  display: block;
+  transition: opacity .15s ease-out;
+}
+.gallery-cap { margin: 0; font-size: 12px; color: var(--quiet); }
+.no-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 13px;
+}
+.no-photo .glyph { width: 18px; height: 18px; }
+
+.spec { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+.desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+.note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--amber); font-weight: 600; }
+
+.extra {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.extra .extra-title { margin: 0; font-size: 13px; font-weight: 700; }
+.extra ul { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.5; }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.link {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .12s ease-out;
+}
+.link .glyph { width: 18px; height: 18px; }
+.link:active { transform: scale(.97); }
+.idcap { font-size: 12px; color: var(--quiet); margin-left: auto; }
+
+.controls {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 12px; color: var(--quiet); padding-left: 2px; }
+.field .box { position: relative; min-width: 0; }
+.field select, .field input {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 16px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field select { padding-right: 32px; font-weight: 600; }
+.field input::placeholder { color: var(--faint); }
+.field select:focus, .field input:focus { box-shadow: 0 0 0 2px var(--key); }
+.field .chev { position: absolute; right: 8px; top: 12px; width: 20px; height: 20px; color: var(--quiet); pointer-events: none; }
+.field select option { background: var(--card); color: var(--text); }
+
+.empty {
+  margin-top: 12px;
+  padding: 28px 16px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 14px;
+  text-align: center;
+}
+.empty[hidden] { display: none; }
+
+.foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.foot-note { margin: 0; font-size: 12px; line-height: 1.65; color: var(--quiet); }
+.hidden-toggle {
+  align-self: flex-start;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.hidden-toggle[hidden] { display: none; }
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .12s ease-out;
+}
+.prompt .glyph { width: 20px; height: 20px; }
+.prompt:active { transform: scale(.97); }
+
+.taste {
+  margin-top: 10px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.taste-guide { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text); }
+.taste-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+.taste-count { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.taste-count b { font-weight: 800; }
+.taste-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.taste-cap { font-size: 12px; color: var(--quiet); margin-right: 2px; }
+.taste-key {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  line-height: 1.25;
+}
+.taste-key.neg { color: var(--red); }
+.taste-cta {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.taste-cta:active { transform: scale(.97); }
+
+.sortbar { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-width: 0; }
+.sortlabel { flex: 0 0 auto; font-size: 12px; color: var(--quiet); padding-left: 2px; }
+.sortchips { display: flex; flex-wrap: nowrap; gap: 8px; min-width: 0; padding: 2px 0 4px; overflow-x: auto; scrollbar-width: none; }
+.sortchips::-webkit-scrollbar { display: none; }
+
+.stickybar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 12px -16px 0;
+  padding: max(8px, env(safe-area-inset-top)) 16px 6px;
+  background: var(--ground);
+}
+.stickybar .chips { margin: 0 -16px; }
+.stickybar .sortbar { margin-top: 2px; }
+
+.match {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.match[hidden] { display: none; }
+.match-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.match-pct { font-size: 13px; font-weight: 600; color: var(--quiet); }
+.match-pct b { font-size: 15px; font-weight: 800; color: var(--text); }
+.rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.rec-badge .glyph { width: 13px; height: 13px; }
+.match-reason { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text); }
+
+.taste-block { display: flex; flex-direction: column; gap: 8px; }
+.votes { display: flex; gap: 8px; }
+.vote {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.vote:active { transform: scale(.97); }
+.vote[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.card.is-disliked .title { color: var(--quiet); }
+.card.is-disliked .photo-grid .photo img,
+.card.is-disliked .no-photo { opacity: .45; }
+
+html.lb-open, html.lb-open body { overflow: hidden; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(12 13 16 / .95);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+}
+.lightbox[hidden] { display: none; }
+.lb-bar { display: flex; align-items: center; gap: 8px; }
+.lb-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .14);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.lb-btn:active { transform: scale(.97); }
+.lb-btn[hidden] { display: none; }
+.lb-btn[disabled] { opacity: .4; pointer-events: none; }
+.lb-count { min-width: 44px; text-align: center; font-size: 14px; font-weight: 700; }
+.lb-spacer { flex: 1 1 auto; }
+.lb-strip {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 16px;
+  background: rgb(255 255 255 / .06);
+}
+.lb-strip::-webkit-scrollbar { display: none; }
+.lb-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.lb-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; display: block; }
+.lb-cell {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background-repeat: no-repeat;
+  background-color: #1B1D22;
+}
+.lb-foot { display: flex; flex-direction: column; gap: 8px; }
+.lb-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35; color: #FFFFFF; }
+.lb-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lb-link {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .14);
+  color: #FFFFFF;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .12s ease-out;
+}
+.lb-link:active { transform: scale(.97); }
+.lb-link .glyph { width: 18px; height: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="head">
+    <h1>평택 테라스 월세</h1>
+    <p class="sub">평택 중심 차로 30분 이내 · 사진 있는 매물 39곳 (2026-12-20 확인)</p>
+  </header>
+
+  <section class="summary" aria-label="찾는 조건">
+    <p class="cond">월세 80만 원 이하 · 평택 중심 차로 30분 이내</p>
+    <p class="cond2">전용 10평대 후반~30평대 · 복층/테라스 우선 · 주인세대 무관</p>
+    <p class="cap">매일 9시·13시·18시 자동으로 새 매물 확인 중</p>
+  </section>
+
+  <section class="taste" id="taste" aria-label="내 취향 분석" aria-live="polite"></section>
+
+  <div class="stickybar" id="stickybar">
+  <div class="chips" role="group" aria-label="매물 거르기">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="n-all"></span></button>
+    <button type="button" class="chip" data-filter="low" aria-pressed="false">월세 80만 이하 <span class="n" id="n-low"></span></button>
+    <button type="button" class="chip" data-filter="near" aria-pressed="false">평택 중심 30분 이내 <span class="n" id="n-near"></span></button>
+    <button type="button" class="chip" data-filter="fav" aria-pressed="false">찜한 매물 <span class="n" id="n-fav"></span></button>
+    <button type="button" class="chip" data-filter="detail" aria-pressed="false">상세 확인됨 <span class="n" id="n-detail"></span></button>
+  </div>
+
+  <div class="sortbar">
+    <span class="sortlabel" id="sort-label">정렬</span>
+    <div class="sortchips" role="group" aria-labelledby="sort-label">
+      <button type="button" class="chip sortchip" data-sort="rent" aria-pressed="true">월세 싼순</button>
+      <button type="button" class="chip sortchip" data-sort="rec" aria-pressed="false">내 스타일 추천순</button>
+      <button type="button" class="chip sortchip" data-sort="near" aria-pressed="false">평택 중심 가까운순</button>
+    </div>
+  </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+
+  <footer class="foot">
+    <button type="button" class="hidden-toggle" id="hidden-toggle" hidden></button>
+    <p class="foot-note">
+      차량 시간은 2026-12-19 토요일 낮·2026-12-20 일요일 오후 TMAP 실시간 기준(평택 중심 출발)이라 평일 출퇴근 시간엔 더 길어질 수 있어요. 12-20 30분 권역으로 넓혀 새 매물 21곳을 찾았고(전부 TMAP 재측정 14~27분), 안중읍은 12-19 34분 기록과 달리 12-20 실시간 26~27분이었어요.<br>
+      ‘상세 확인됨’은 방·욕실 구조와 관리비까지 상세 페이지에서 확인한 매물이에요. 사진이 등록된 매물만 담았어요. 사진이 없어 뺀 매물(신영웰테라스·고덕면 500/230·팽성읍 500/55 등)과 원본 페이지에서 노출이 종료된 매물 2곳은 제외했어요(2026-12-20 확인). ‘12-20 새로 찾음’은 이번 30분 권역 확대 탐색에서 추가된 매물이에요.<br>
+      좋아요·싫어요를 누르면 동·가격대·면적·복층/테라스·거리 특징으로 취향을 학습해 추천 점수(0~100)를 계산해요. 점수에는 찾는 조건과 취향이 함께 반영돼요. 싫어요를 누른 매물은 목록에서 바로 숨겨지고, 아래 ‘숨긴 매물 다시 보기’로 되돌릴 수 있어요.<br>
+      사진은 카드 안에 전부 바로 보이고, 누르면 크게 볼 수 있어요. ‘네이버 부동산에서 보기’·‘다방에서 보기’로 원본 매물도 확인할 수 있어요.<br>
+      네이버 부동산 전수 조회와 다방 일부 확인 결과예요. 안성시는 네이버·다방·직방에서 테라스·복층 월세 매물이 확인되지 않았어요. 찜·진행 상태·메모·좋아요·싫어요는 이 화면에 저장돼요.
+    </p>
+    <a class="prompt" href="prompt:평택 테라스 월세 미니앱에서 찜한 매물들 확인해줘">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+      찜한 매물 확인 요청
+    </a>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="lb-bar">
+    <button type="button" class="lb-btn" id="lb-prev" aria-label="이전 사진">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+    </button>
+    <span class="lb-count" id="lb-count">1 / 1</span>
+    <button type="button" class="lb-btn" id="lb-next" aria-label="다음 사진">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+    </button>
+    <span class="lb-spacer"></span>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="사진 닫기">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg><span>닫기</span>
+    </button>
+  </div>
+  <div class="lb-strip" id="lb-strip"></div>
+  <div class="lb-foot">
+    <p class="lb-title" id="lb-title"></p>
+    <div class="lb-links" id="lb-links">
+      <a class="lb-link" id="lb-prompt-more" href="prompt:평택 테라스 월세 미니앱에서 방금 본 매물 사진 더 찾아줘">사진 더 찾아줘<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- 매물별 외부 링크: 앱이 정적 <a href>만 링크로 인식하므로 파일에 직접 써 두고, 카드/라이트박스에 DOM 노드째 옮겨 단다 -->
+<div id="link-stash" hidden>
+<!-- 카드용 -->
+  <a class="link" data-id="DB-60207831" data-link="card" href="https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04">다방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667644705" data-link="card" href="https://fin.land.naver.com/articles/2667644705">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668224278" data-link="card" href="https://fin.land.naver.com/articles/2668224278">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668057552" data-link="card" href="https://fin.land.naver.com/articles/2668057552">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668451516" data-link="card" href="https://fin.land.naver.com/articles/2668451516">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668138853" data-link="card" href="https://fin.land.naver.com/articles/2668138853">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666407839" data-link="card" href="https://fin.land.naver.com/articles/2666407839">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668401651" data-link="card" href="https://fin.land.naver.com/articles/2668401651">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667673613" data-link="card" href="https://fin.land.naver.com/articles/2667673613">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2665018134" data-link="card" href="https://fin.land.naver.com/articles/2665018134">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666348104" data-link="card" href="https://fin.land.naver.com/articles/2666348104">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668582682" data-link="card" href="https://fin.land.naver.com/articles/2668582682">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668261007" data-link="card" href="https://fin.land.naver.com/articles/2668261007">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2665795767" data-link="card" href="https://fin.land.naver.com/articles/2665795767">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667629425" data-link="card" href="https://fin.land.naver.com/articles/2667629425">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668008758" data-link="card" href="https://fin.land.naver.com/articles/2668008758">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668867450" data-link="card" href="https://fin.land.naver.com/articles/2668867450">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668698627" data-link="card" href="https://fin.land.naver.com/articles/2668698627">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2663955377" data-link="card" href="https://fin.land.naver.com/articles/2663955377">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669036629" data-link="card" href="https://fin.land.naver.com/articles/2669036629">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668441011" data-link="card" href="https://fin.land.naver.com/articles/2668441011">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2665286494" data-link="card" href="https://fin.land.naver.com/articles/2665286494">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664615854" data-link="card" href="https://fin.land.naver.com/articles/2664615854">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669028990" data-link="card" href="https://fin.land.naver.com/articles/2669028990">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666410087" data-link="card" href="https://fin.land.naver.com/articles/2666410087">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666207774" data-link="card" href="https://fin.land.naver.com/articles/2666207774">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664643142" data-link="card" href="https://fin.land.naver.com/articles/2664643142">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2668432323" data-link="card" href="https://fin.land.naver.com/articles/2668432323">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2665403533" data-link="card" href="https://fin.land.naver.com/articles/2665403533">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667561544" data-link="card" href="https://fin.land.naver.com/articles/2667561544">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2662975514" data-link="card" href="https://fin.land.naver.com/articles/2662975514">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664105386" data-link="card" href="https://fin.land.naver.com/articles/2664105386">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2663313514" data-link="card" href="https://fin.land.naver.com/articles/2663313514">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667278356" data-link="card" href="https://fin.land.naver.com/articles/2667278356">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666853819" data-link="card" href="https://fin.land.naver.com/articles/2666853819">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664267027" data-link="card" href="https://fin.land.naver.com/articles/2664267027">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2665705388" data-link="card" href="https://fin.land.naver.com/articles/2665705388">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2663207634" data-link="card" href="https://fin.land.naver.com/articles/2663207634">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2663602661" data-link="card" href="https://fin.land.naver.com/articles/2663602661">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+<!-- 라이트박스용 -->
+  <a class="lb-link" data-id="DB-60207831" data-link="lb" href="https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04">다방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667644705" data-link="lb" href="https://fin.land.naver.com/articles/2667644705">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668224278" data-link="lb" href="https://fin.land.naver.com/articles/2668224278">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668057552" data-link="lb" href="https://fin.land.naver.com/articles/2668057552">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668451516" data-link="lb" href="https://fin.land.naver.com/articles/2668451516">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668138853" data-link="lb" href="https://fin.land.naver.com/articles/2668138853">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666407839" data-link="lb" href="https://fin.land.naver.com/articles/2666407839">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668401651" data-link="lb" href="https://fin.land.naver.com/articles/2668401651">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667673613" data-link="lb" href="https://fin.land.naver.com/articles/2667673613">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2665018134" data-link="lb" href="https://fin.land.naver.com/articles/2665018134">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666348104" data-link="lb" href="https://fin.land.naver.com/articles/2666348104">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668582682" data-link="lb" href="https://fin.land.naver.com/articles/2668582682">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668261007" data-link="lb" href="https://fin.land.naver.com/articles/2668261007">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2665795767" data-link="lb" href="https://fin.land.naver.com/articles/2665795767">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667629425" data-link="lb" href="https://fin.land.naver.com/articles/2667629425">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668008758" data-link="lb" href="https://fin.land.naver.com/articles/2668008758">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668867450" data-link="lb" href="https://fin.land.naver.com/articles/2668867450">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668698627" data-link="lb" href="https://fin.land.naver.com/articles/2668698627">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2663955377" data-link="lb" href="https://fin.land.naver.com/articles/2663955377">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669036629" data-link="lb" href="https://fin.land.naver.com/articles/2669036629">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668441011" data-link="lb" href="https://fin.land.naver.com/articles/2668441011">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2665286494" data-link="lb" href="https://fin.land.naver.com/articles/2665286494">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664615854" data-link="lb" href="https://fin.land.naver.com/articles/2664615854">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669028990" data-link="lb" href="https://fin.land.naver.com/articles/2669028990">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666410087" data-link="lb" href="https://fin.land.naver.com/articles/2666410087">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666207774" data-link="lb" href="https://fin.land.naver.com/articles/2666207774">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664643142" data-link="lb" href="https://fin.land.naver.com/articles/2664643142">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2668432323" data-link="lb" href="https://fin.land.naver.com/articles/2668432323">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2665403533" data-link="lb" href="https://fin.land.naver.com/articles/2665403533">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667561544" data-link="lb" href="https://fin.land.naver.com/articles/2667561544">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2662975514" data-link="lb" href="https://fin.land.naver.com/articles/2662975514">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664105386" data-link="lb" href="https://fin.land.naver.com/articles/2664105386">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2663313514" data-link="lb" href="https://fin.land.naver.com/articles/2663313514">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667278356" data-link="lb" href="https://fin.land.naver.com/articles/2667278356">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666853819" data-link="lb" href="https://fin.land.naver.com/articles/2666853819">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664267027" data-link="lb" href="https://fin.land.naver.com/articles/2664267027">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2665705388" data-link="lb" href="https://fin.land.naver.com/articles/2665705388">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2663207634" data-link="lb" href="https://fin.land.naver.com/articles/2663207634">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2663602661" data-link="lb" href="https://fin.land.naver.com/articles/2663602661">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+</div>
+
+<script>
+const LISTINGS = [
+  {
+    id: "DB-60207831", name: "세교동 신축 복층 테라스", addr: "평택시 세교동", deposit: "1,000", rent: 120,
+    fee: "관리비 20만", area: "전용 84.79㎡ · 25.6평", floor: "4/4층 복층", drive: 7,
+    rooms: "방 2 · 욕실 1", build: "2024.11", parking: "9세대 · 주차 9대 · 엘리베이터", moveIn: null,
+    feat: ["복층 테라스", "신축", "풀옵션"],
+    desc: "지제역 차량 5분. 신축 투룸 복층 테라스(테1), 풀옵션. 다방에서만 확인된 매물이에요.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-01.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-01.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-02.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: null, dabang: "https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04"
+  },
+  {
+    id: "NV-2667644705", name: "동삭동 999-99 주인세대", addr: "평택시 동삭동 999-99", deposit: "1억", rent: 40,
+    rentNote: "소개글 “월세 45만 협의”", fee: "관리비 15만", area: "전용 109㎡ · 33평", floor: "4/4층 복층", drive: 9,
+    rooms: "방 3 · 욕실 2", build: "2023.02", parking: "주차 12대 · 엘리베이터", moveIn: "즉시 입주",
+    feat: ["복층 테라스", "주인세대", "신축급", "즉시 입주"],
+    desc: "최신 신축급 4층 주인세대, 복층, 방 3·욕실 2.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-03.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-03.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-04.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2667644705", dabang: null
+  },
+  {
+    id: "NV-2668224278", name: "동삭동 682-11 복층 풀옵션", addr: "평택시 동삭동 682-11", deposit: "300", rent: 71,
+    fee: "관리비 9만", area: "전용 50㎡ · 15.1평", floor: "4/4층 복층", drive: 9,
+    rooms: "방 2 · 욕실 1", build: "2014.07", parking: "19세대 · 주차 14대 · 엘리베이터", moveIn: "입주 2026-12-22 협의",
+    feat: ["복층", "풀옵션"],
+    desc: "넓은 원룸형 복층 풀옵션, 주차장 넓음, 삼성 셔틀 3분. 개별난방(도시가스).",
+    note: "테라스 언급은 없는 매물(복층만 확인)", warn: null,
+    photos: [{"s": "images/p-05.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-05.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2668224278", dabang: null,
+    extraTitle: "중개",
+    extra: ["황금공인중개사사무소 · 031-692-5533"]
+  },
+  {
+    id: "NV-2668057552", name: "비전동 시티하이페리온", addr: "평택시 비전동 590", deposit: "1,000", rent: 100,
+    fee: "관리비 5만", area: "전용 42.63㎡ · 12.9평", floor: "고층/5층", drive: 10,
+    rooms: "방 2 (투룸)", build: "2018.06", parking: "주차 9대 · 엘리베이터", moveIn: null,
+    feat: ["대형 테라스", "다세대"],
+    desc: "투룸 대형 테라스, 평택역 도보 15분.",
+    note: "전용 12.9평으로 찾는 평수(16평~)보다 작아요 · 사진은 같은 구조 다른 호실", warn: null,
+    photos: [{"s": "images/p-06.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-06.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2668057552", dabang: null
+  },
+  {
+    id: "NV-2668451516", name: "고덕면 여염리 999-99 (25.3평)", addr: "평택시 고덕면 여염리 999-99", deposit: "500", rent: 211,
+    fee: "관리비 9만", area: "전용 83.64㎡ · 25.3평", floor: "4/4층 복층", drive: 15,
+    rooms: "방 3 · 욕실 2", build: "2019.09", parking: "5세대 · 주차 5대", moveIn: null,
+    feat: ["복층 테라스", "주인세대"],
+    desc: "고덕국제신도시 신동아파밀리에 앞, 테라스가 멋진 복층 주인세대. 서향. 엘리베이터 표기 없음.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-07.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-07.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-08.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2668451516", dabang: null
+  },
+  {
+    id: "NV-2668138853", name: "고덕면 여염리 999-99 (28평 다락)", addr: "평택시 고덕면 여염리 999-99", deposit: "1,000", rent: 200,
+    fee: "관리비 10만", area: "전용 92.48㎡ · 28평", floor: "4/4층 단층", drive: 15,
+    rooms: "방 3 · 욕실 2", build: "2019.03", parking: "주차 5대", moveIn: "빠른 입주",
+    feat: ["다락방"],
+    desc: "다락방 냉난방 가능, 폴리싱타일, 컨디션 좋음. 남동향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-08.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-09.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2668138853", dabang: null
+  },
+  {
+    id: "NV-2666407839", name: "고덕면 여염리 999-99 (16.6평 1.5룸)", addr: "평택시 고덕면 여염리 999-99", deposit: "500", rent: 140,
+    fee: "관리비 10만", area: "전용 55㎡ · 16.6평", floor: "4/4층 단층", drive: 15,
+    rooms: "방 1 · 욕실 1", build: "2019.07", parking: "주차 가능", moveIn: null,
+    feat: ["테라스", "1.5룸"],
+    desc: "테라스 있는 1.5룸, 혼자 넓게 사용. 남동향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-10.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-10.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-11.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2666407839", dabang: null
+  },
+  {
+    id: "NV-2668401651", name: "고덕동 2239-7 테라스", addr: "평택시 고덕동 2239-7", deposit: "500", rent: 120,
+    fee: "관리비 13만", area: "전용 45.9㎡ · 13.9평", floor: "3/4층 단층", drive: 16,
+    rooms: "방 2 · 욕실 1", build: "2020.06", parking: "5가구 · 주차 5대 · 엘리베이터", moveIn: "빠른 입주",
+    feat: ["테라스"],
+    desc: "P5 바로 앞 테라스 실매물. 남향.",
+    note: null, warn: ["전입신고 불가"],
+    photos: [{"s": "images/p-12.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-12.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2668401651", dabang: null
+  },
+  {
+    id: "NV-2667673613", name: "고덕동 2199-5 풀옵션", addr: "평택시 고덕동 2199-5", deposit: "500", rent: 105,
+    fee: "관리비 10만", area: "전용 60㎡ · 18.1평", floor: "3/4층 단층", drive: 16,
+    rooms: "방 2 · 욕실 1", build: "2022.08", parking: "5가구 · 주차 5대 · 엘리베이터", moveIn: null,
+    feat: ["풀옵션"],
+    desc: "환하고 전망 좋음, 풀옵션, 청소 완료. 남동향. 소개글엔 테라스 문구 없음(네이버 테라스 필터로 검색됨).",
+    note: null, warn: null,
+    photos: [{"s": "images/p-13.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-13.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2667673613", dabang: null
+  },
+  {
+    id: "NV-2665018134", name: "고덕동 2239-5 복층 다락", addr: "평택시 고덕동 2239-5", deposit: "1,000", rent: 230,
+    fee: "관리비 10만", area: "전용 60㎡ · 18.1평", floor: "4/4층", drive: 16,
+    rooms: "방 3 · 욕실 2", build: "2023.08", parking: "5가구 · 주차 5대 · 엘리베이터", moveIn: null,
+    feat: ["복층 다락"],
+    desc: "복층 다락방 냉난방 가능, 건조기 포함, 깨끗한 집. 남동향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-14.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-14.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2665018134", dabang: null
+  },
+  {
+    id: "NV-2666348104", name: "용이동 675-9 복층테라스", addr: "평택시 용이동 675-9", deposit: "1억", rent: 66,
+    fee: "관리비 9만", area: "전용 75㎡ · 22.7평", floor: "3/4층 복층", drive: 18, driveNote: "재측정 20분",
+    rooms: "방 3 · 욕실 2", build: "2018.06", parking: "8세대 · 주차 8대 · 엘리베이터", moveIn: null,
+    feat: ["복층 테라스", "주인세대", "반전세 가능"],
+    desc: "쓰리룸에 테라스, 주인세대, 반전세 가능. 남동향. 집주인 확인매물.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-15.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-15.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-16.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2666348104", dabang: null
+  },
+  {
+    id: "NV-2668582682", name: "용이동 585-6 복층테라스", addr: "평택시 용이동 585-6", deposit: "1,000", rent: 115,
+    fee: "관리비 15만", area: "전용 63.94㎡ · 19.3평", floor: "4/4층 복층", drive: 18,
+    rooms: "방 2 · 욕실 2", build: "2016.07", parking: "14세대 · 주차 8대 · 엘리베이터", moveIn: null,
+    feat: ["복층 테라스", "주인세대"],
+    desc: "넓은 주인세대 복층 테라스, 화장실 2, 남향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-17.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-17.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-18.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2668582682", dabang: null
+  },
+  {
+    id: "NV-2668261007", name: "용이동 682-5 복층테라스", addr: "평택시 용이동 682-5", deposit: "2,000", rent: 115,
+    fee: "관리비 15만", area: "전용 75㎡ · 22.7평", floor: "3/4층 복층", drive: 18,
+    rooms: "방 3 · 욕실 2", build: "2020.03", parking: "4가구 · 주차 5대 · 엘리베이터", moveIn: null,
+    feat: ["복층 테라스", "풀옵션"],
+    desc: "넓은 쓰리룸 복층 구조(3층 방 2·화 1, 4층 방 1·화 1), 테라스, 풀옵션. 남향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-19.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-19.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-20.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2668261007", dabang: null
+  },
+  {
+    id: "NV-2665795767", name: "용이동 682-5 복층 (다른 호실)", addr: "평택시 용이동 682-5", deposit: "2,000", rent: 115,
+    fee: "관리비 15만", area: "전용 61.71㎡ · 18.7평", floor: "3/3층 복층", drive: 18,
+    rooms: "방 2 · 욕실 2", build: "2020.03", parking: "4세대 · 주차 4대 · 엘리베이터", moveIn: "빠른 입주",
+    feat: ["복층"],
+    desc: "넓은 투룸 복층, 화장실 2, 층고 높음, 남서향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-21.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-21.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-22.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2665795767", dabang: null
+  },
+  {
+    id: "NV-2667629425", name: "고덕동 2528-2 복층 주인세대", addr: "평택시 고덕동 2528-2", deposit: "1,000", rent: 190,
+    fee: "관리비 10만", area: "전용 90.77㎡ · 27.5평", floor: "4/4층", drive: 18,
+    rooms: "방 3 · 욕실 2", build: "2021.07", parking: "주차 4대", moveIn: null,
+    feat: ["복층", "주인세대"],
+    desc: "복층 주인세대, 조용하고 깨끗한 집. 남동향. 엘리베이터 표기 없음.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-23.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-23.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-24.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2667629425", dabang: null
+  },
+  {
+    id: "NV-2668008758", name: "용이동 460-5 신축급 복층테라스", addr: "평택시 용이동 460-5", deposit: "5,000", rent: 75,
+    rentNote: "소개글 “조정 가능”", fee: "정액관리비 15만", area: "전용 85.99㎡ · 26평", floor: "4/4층 복층", drive: 21, driveNote: "재측정 24분",
+    rooms: "방 3 · 욕실 2", build: "2022.10", parking: "9세대 · 주차 7대 · 엘리베이터", moveIn: "즉시 입주 협의",
+    feat: ["복층 테라스", "주인세대", "신축급", "즉시 입주"],
+    desc: "넓은 주인세대 복층 테라스. 남동향. 집주인 확인매물(2026-12-14).",
+    note: null, warn: null,
+    photos: [{"s": "images/p-25.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-25.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-26.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2668008758", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: [
+      "공급 119.41㎡ / 전용 85.99㎡ (26평) · 4/4층 복층 · 방 3 · 욕실 2 · 남동향 · 위반건축물 해당없음",
+      "관리비 정액 15만 원 (중개보수 최대 37만 원, VAT 별도)",
+      "2022-10-21 사용승인 · 9세대 · 주차 7대 · 엘리베이터 1대 · 개별난방(도시가스)",
+      "옵션: 스탠드에어컨 · 신발장 · 싱크대 · 가스레인지 · TV · 인터폰 · CCTV · 현관보안 (냉장고·세탁기 미포함)",
+      "입주: 즉시 입주 협의 가능",
+      "중개: 스마트부동산공인중개사사무소 장동수 · 031-654-2977 / 010-8797-3147"
+    ]
+  },
+  {
+    id: "NV-2668867450", name: "용이동 449-3 복층테라스", addr: "평택시 용이동 449-3", deposit: "1,000", rent: 110,
+    fee: "관리비 10만", area: "전용 90㎡ · 27.2평", floor: "4/4층 복층", drive: 21,
+    rooms: null, build: "2013.07", parking: null, moveIn: null,
+    feat: ["복층 테라스"],
+    desc: "복층테라스, 화장실 2, 에어컨 3대, 중문. 방 수는 확인되지 않았어요.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-27.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-27.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-28.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2668867450", dabang: null
+  },
+  {
+    id: "NV-2668698627", name: "용이동 449-3 행복이가득한빌", addr: "평택시 용이동 449-3", deposit: "1,000", rent: 71,
+    fee: "관리비 9만", area: "전용 80㎡ · 24.2평", floor: "4/4층 복층", drive: 23,
+    rooms: "방 2 · 욕실 2", build: "2013.07", parking: "11세대 · 주차 9대", moveIn: "즉시 입주",
+    feat: ["복층 테라스", "즉시 입주"],
+    desc: "큰 복층 테라스. 즉시 입주 가능한 투룸. 남향. 매물 정보에 융자 4억 6,800만 원 표기. 엘리베이터 여부는 미확인.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-29.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-29.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2668698627", dabang: null
+  },
+  {
+    id: "NV-2663955377", name: "안중읍 안중리 489-8 복층테라스", addr: "평택시 안중읍 안중리 489-8", deposit: "500", rent: 80,
+    rentNote: "소개글 “500/110 관리비포함” 표기",
+    fee: "관리비 10만", area: "전용 110.67㎡ · 33.5평", floor: "4/4층 복층", drive: 27, driveNote: "재측정 26→27분",
+    rooms: "방 3 · 욕실 2", build: "2017.04", parking: "7가구 · 주차 7대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "즉시 입주"],
+    desc: "단기계약 가능. 쓰리룸 복층 + 테라스. 송담지구. 남서향. 융자금 시세대비 30% 이상 표기.",
+    note: "표시 월세는 80만인데 소개글엔 “500/110 관리비포함”으로 적혀 있어요(원문 그대로). 관리비 정액 10만.", warn: null,
+    photos: [{"s": "images/p-30.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-30.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2663955377", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["공급·전용 110.67㎡(33.5평) · 4/4층 복층·분리형 · 방 3·욕실 2 · 남서향 · 즉시입주 · 위반건축물 해당없음", "2017.04.27 사용승인 · 7가구 · 주차 7대 · 엘리베이터 1대 · 개별난방 도시가스", "중개: 안중으뜸공인중개사사무소 김유미 · 031-616-4452 / 010-4610-6505 · 중개보수 최대 30만 원(VAT 별도)", "12-19 기록의 안중읍 34분과 달리 12-20 TMAP 실시간 재측정 26~27분(15.6~15.8km)"]
+  },
+  {
+    id: "NV-2669036629", name: "지산동 샵포레스트 B동 신축 복층테라스", addr: "평택시 지산로115번길 33 (샵포레스트 619 B동)", deposit: "1,000", rent: 140,
+    rentNote: "소개글 “월세 150만원(관리비포함)”",
+    fee: "관리비 10만", area: "전용 58.32㎡ · 17.6평", floor: "4/4층 복층", drive: 22,
+    rooms: "방 3 · 욕실 2", build: "2023.05", parking: "14세대 · 주차 14대 · 엘리베이터 1대", moveIn: "즉시 입주 협의",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "신축", "즉시 입주"],
+    desc: "쓰리룸 복층 + 테라스 신축. 시스템에어컨 3대, 주차 14대. 동향. 삼성 셔틀정류장 도보 15분.",
+    note: "소개글엔 “월세 150만원(관리비포함)”으로 적혀 있어요(표시 140만).", warn: null,
+    photos: [{"s": "images/p-31.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-31.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-32.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2669036629", dabang: null
+  },
+  {
+    id: "NV-2668441011", name: "용이동 585-6 복층테라스 (다른 호실)", addr: "평택시 용이동 585-6", deposit: "1,000", rent: 115,
+    fee: "관리비 15만", area: "전용 63.94㎡ · 19.3평", floor: "4/4층 복층", drive: 20,
+    rooms: "방 3 · 욕실 2", build: "2016.07", parking: "14세대 · 주차 8대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "즉시 입주"],
+    desc: "현촌지구 컨디션 좋은 주인세대 복층, 삼성 셔틀 앞. 남향.",
+    note: "소개글엔 관리비 10만원으로 적혀 있어요(기본정보 15만원).", warn: null,
+    photos: [{"s": "images/p-33.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-33.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-34.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2668441011", dabang: null
+  },
+  {
+    id: "NV-2665286494", name: "청북읍 고렴리 148-29 큰테라스 쓰리룸", addr: "평택시 청북읍 고렴리 148-29", deposit: "1,500", rent: 145,
+    fee: "관리비 15만", area: "전용 66.39㎡ · 20.1평", floor: "4/4층 단층", drive: 23,
+    rooms: "방 3 · 욕실 2", build: "2023.10", parking: "9가구 · 주차 9대 · 엘리베이터", moveIn: "입주 2026-12-30 협의",
+    badge: "12-20 새로 찾음",
+    feat: ["큰 단독테라스", "신축급", "풀옵션"],
+    desc: "큰 단독테라스 + 풀옵션 쓰리룸. 청북IC, 마켓컬리 도보 10분. 남동향. 관리비 외 전기·LPG 별도.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-35.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-35.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-36.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2665286494", dabang: null
+  },
+  {
+    id: "NV-2664615854", name: "안중읍 송담리 831-15 복층 테라스 투룸", addr: "평택시 안중읍 송담리 831-15", deposit: "2,000", rent: 85,
+    fee: "관리비 15만", area: "전용 72.73㎡ · 22평", floor: "4/4층 복층", drive: 27,
+    rooms: "방 2 · 욕실 1", build: "2016.10", parking: "17가구 · 주차 17대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "즉시 입주"],
+    desc: "활용도 높고 테라스 있는 투룸 복층. 송담지구, 남동향. 즉시 입주.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-37.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-37.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2664615854", dabang: null
+  },
+  {
+    id: "NV-2669028990", name: "안중읍 송담리 831-16 복층 테라스 탑층", addr: "평택시 안중읍 송담리 831-16", deposit: "1,000", rent: 100,
+    fee: "관리비 20만", area: "전용 61.06㎡ · 18.5평", floor: "4/4층 복층", drive: 27,
+    rooms: "방 2 · 욕실 2", build: "2022.11", parking: "5가구 · 주차 5대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "신축급", "즉시 입주"],
+    desc: "위치 좋은 복층 테라스 탑층 독채. 남서향. 2022.11 준공.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-38.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-38.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-39.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2669028990", dabang: null
+  },
+  {
+    id: "NV-2666410087", name: "신장동 강남빌리지 101 베란다형 테라스", addr: "평택시 신장동 628-20", deposit: "500", rent: 85,
+    fee: "관리비 15만", area: "전용 67.41㎡ · 20.4평", floor: "3/4층 단층", drive: 24,
+    rooms: "방 3 · 욕실 2", build: "2015.05", parking: "12세대 · 주차 12대", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["베란다형 테라스", "풀옵션", "즉시 입주"],
+    desc: "풀옵션(가전·가구·에어컨·커튼), 방 3·화 2, 즉시 입주. 큰 베란다형 테라스. 북동향. 엘리베이터 표기 없음.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-40.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-40.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2666410087", dabang: null
+  },
+  {
+    id: "NV-2666207774", name: "고덕동 2487-2 신축 복층테라스", addr: "평택시 고덕동 2487-2", deposit: "1,000", rent: 180,
+    fee: "관리비 10만", area: "전용 91.66㎡ · 27.7평", floor: "4/4층 단층", drive: 21, driveNote: "재측정 21분",
+    rooms: "방 2 · 욕실 2", build: "2026.10", parking: "주차 가능 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "경계→30분 편입 · 사진 신규",
+    feat: ["테라스", "다락방", "신축", "즉시 입주"],
+    desc: "신축 첫입주, 다락방, 테라스. 남동향. 함박산 공원 인근. (12-19엔 사진이 없어 빠졌다가 12-20 사진 14장 확인)",
+    note: null, warn: null,
+    photos: [{"s": "images/p-41.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-41.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2666207774", dabang: null
+  },
+  {
+    id: "NV-2664643142", name: "고덕동 1845-1 풀옵션 3룸", addr: "평택시 고덕동 1845-1", deposit: "500", rent: 131,
+    fee: "관리비 9만", area: "전용 46.41㎡ · 14평", floor: "2/4층 단층", drive: 20, driveNote: "재측정 20분",
+    rooms: "방 3 · 욕실 2", build: "2023.11", parking: "5세대 · 주차 5대 · 엘리베이터", moveIn: "즉시 입주 협의",
+    badge: "경계→30분 편입 · 사진 신규",
+    feat: ["테라스", "풀옵션"],
+    desc: "넓은 방 3·화장실 2, 풀옵션, 서정리역 도보권, 수변공원 인접. 남향. 소개글엔 테라스 문구 없음(네이버 테라스 필터로 검색됨).",
+    note: "전용 46.41㎡(약 14평)로 찾는 평수(16평~)보다 작아요. (12-19엔 사진이 없어 빠졌다가 12-20 사진 12장 확인)", warn: null,
+    photos: [{"s": "images/p-42.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-42.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-43.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2664643142", dabang: null
+  },
+  {
+    id: "NV-2668432323", name: "고덕동 2632-3 복층 포룸", addr: "평택시 고덕동 2632-3", deposit: "1,000", rent: 240,
+    rentNote: "소개글 “월세 250만”",
+    fee: "관리비 10만", area: "전용 84.14㎡ · 25.4평", floor: "1/3층 복층", drive: 14,
+    rooms: "방 4 · 욕실 3", build: "2022.09", parking: "3가구 · 주차 3대 · 엘리베이터", moveIn: "입주 2026-12-22 협의",
+    badge: "12-20 새로 찾음",
+    feat: ["복층", "풀옵션"],
+    desc: "깨끗한 복층 포룸(방 4·거실 2·화장실 3), 풀옵션, 평택삼성캠퍼스 수변라인 인근. 남동향.",
+    note: "소개글엔 월세 250만·주차 5대로 적혀 있어요(표시 240만·3대).", warn: null,
+    photos: [{"s": "images/p-43.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-44.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-45.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2668432323", dabang: null
+  },
+  {
+    id: "NV-2665403533", name: "고덕동 2503-2 주인세대 복층테라스", addr: "평택시 고덕동 2503-2", deposit: "1,000", rent: 181,
+    rentNote: "소개글 “월세 190만(관리비포함)”",
+    fee: "관리비 9만", area: "전용 94.78㎡ · 28.7평", floor: "4/4층 복층", drive: 19,
+    rooms: "방 3 · 욕실 2", build: "2023.01", parking: "5세대 · 주차 5대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "즉시 입주"],
+    desc: "고덕초 인근 예쁜 주인세대 복층+테라스. 남동향. 즉시 입주.",
+    note: "소개글엔 “월세 190만원(관리비포함)”으로 적혀 있어요(표시 181만).", warn: null,
+    photos: [{"s": "images/p-46.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-46.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-47.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2665403533", dabang: null
+  },
+  {
+    id: "NV-2667561544", name: "고덕동 2484-1 복층테라스 3룸3화", addr: "평택시 고덕동 2484-1", deposit: "1,000", rent: 180,
+    fee: "관리비 10만", area: "전용 56.02㎡ · 16.9평", floor: "고/4층 복층", drive: 21,
+    rooms: "방 3 · 욕실 3", build: "2023.07", parking: "5세대 · 주차 5대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "즉시 입주"],
+    desc: "3룸3화 복층테라스 주인세대, 함박산공원, 모든 방 에어컨. 북서향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-48.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-48.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-49.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2667561544", dabang: null
+  },
+  {
+    id: "NV-2662975514", name: "고덕면 두릉리 203-14 복층 3룸3화", addr: "평택시 고덕면 두릉리 203-14", deposit: "1,000", rent: 115,
+    fee: "관리비 5만", area: "전용 112.79㎡ · 34.1평", floor: "1/2층 복층", drive: 25,
+    rooms: "방 3 · 욕실 3", build: "2009.10", parking: "2세대 · 주차 4대", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층", "풀옵션", "즉시 입주"],
+    desc: "완전 풀옵션 방 3·화 3, 복층. 남향. 소형견 1마리 가능(원상회복), 텃밭 공터. 2009년 준공.",
+    note: "엘리베이터 표기 없음 · 소형견 가능 표기(원상회복 조건)", warn: null,
+    photos: [{"s": "images/p-49.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-50.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2662975514", dabang: null
+  },
+  {
+    id: "NV-2664105386", name: "고덕동 2584-1 복층 3룸", addr: "평택시 고덕동 2584-1", deposit: "1,000", rent: 180,
+    fee: "관리비 없음(소개글 “관리비 포함”)", area: "전용 70㎡ · 21.2평", floor: "2/4층 복층", drive: 16,
+    rooms: "방 3 · 욕실 2", build: "2021.12", parking: "4가구 · 주차 4대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층", "즉시 입주"],
+    desc: "도보권 복층 3룸·2화, 넓은 방, 공간 분리 잘된 집. 남서향.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-51.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-51.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2664105386", dabang: null
+  },
+  {
+    id: "NV-2663313514", name: "고덕동 1928-2 복층테라스 주인세대", addr: "평택시 고덕동 1928-2", deposit: "1,000", rent: 190,
+    fee: "관리비 10만", area: "전용 84.76㎡ · 25.6평", floor: "고/4층 복층", drive: 16,
+    rooms: "방 2 · 욕실 3", build: "2022.09", parking: "5세대 · 주차 5대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "즉시 입주"],
+    desc: "컨디션 최상 2룸·3화장실 복층·테라스 주인세대. 남향. 서정리역 도보 10분(566m). 즉시 입주.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-52.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-52.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-53.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2663313514", dabang: null
+  },
+  {
+    id: "NV-2667278356", name: "신장동 아리스타팰리스I 1동 복층 테라스", addr: "평택시 신장동 313-25", deposit: "500", rent: 120,
+    fee: "관리비 15만", area: "전용 82.48㎡ · 25평", floor: "고(10층~)/14층 복층", drive: 25,
+    rooms: "방 3 · 욕실 2", build: "2016.07", parking: "117세대 · 주차 119대", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "오피스텔", "즉시 입주"],
+    desc: "복층, 넓은 테라스, 풀옵션 3룸 오피스텔. 서향. 송탄역 도보 14분(846m).",
+    note: "소개글에 “전입 안되요”라고 적혀 있어요.", warn: ["전입신고 불가"],
+    photos: [{"s": "images/p-54.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-54.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-55.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2667278356", dabang: null
+  },
+  {
+    id: "NV-2666853819", name: "죽백동 효성해링턴코트 118동 복층", addr: "평택시 죽백동 766 (평택소사벌효성해링턴코트 118동)", deposit: "350", rent: 350,
+    fee: "관리비 30만", area: "전용 84.96㎡ · 25.7평", floor: "4/4층 복층", drive: 19,
+    rooms: "방 3 · 욕실 2", build: "2019.11", parking: "447세대 · 주차 562대", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층", "아파트", "즉시 입주"],
+    desc: "미군 렌탈·귀한 타입, 인테리어, 시스템에어컨, 중문 등. 남향. 전 세대 테라스 단지. 보증금 350 / 월세 350만 원으로 예산(월세 80만 원 이하)을 크게 넘어요.",
+    note: "보증금 350·월세 350만 원으로 예산보다 크게 높은 매물이에요.", warn: null,
+    photos: [{"s": "images/p-56.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2666853819", dabang: null
+  },
+  {
+    id: "NV-2664267027", name: "용이동 449-3 행복이가득한빌 복층테라스 (다른 호실)", addr: "평택시 용이동 449-3", deposit: "1,000", rent: 100,
+    fee: "관리비 20만", area: "전용 95㎡ · 28.7평", floor: "4/4층 복층", drive: 23,
+    rooms: "방 3 · 욕실 2", build: "2013.07", parking: "12세대 · 주차 9대", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "즉시 입주"],
+    desc: "밝은 남향 테라스 있는 넓은 복층. 에어컨 3대 풀옵션. 즉시 입주. 같은 건물 다른 호실.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-56.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-56.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-57.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}],
+    naver: "2664267027", dabang: null
+  },
+  {
+    id: "NV-2665705388", name: "안중읍 안중리 492-3 테라스 주인세대", addr: "평택시 안중읍 안중리 492-3", deposit: "8,000", rent: 75,
+    fee: "관리비 15만", area: "전용 82.62㎡ · 25평", floor: "4/4층 단층", drive: 27, driveNote: "재측정 27분",
+    rooms: "방 3 · 욕실 2", build: "2024.11", parking: "13가구 · 주차 13대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["테라스", "주인세대", "신축급", "즉시 입주"],
+    desc: "테라스 주인세대. 입주협의. 남서향. 2024.11 준공.",
+    note: null, warn: null,
+    photos: [{"s": "images/p-58.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-58.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-59.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2665705388", dabang: null
+  },
+  {
+    id: "NV-2663207634", name: "안중읍 안중리 467-4 넓은 쓰리룸", addr: "평택시 안중읍 안중리 467-4", deposit: "5,000", rent: 80,
+    rentNote: "소개글 “월세 100만원(관리비 포함)”",
+    fee: "관리비 20만", area: "전용 82㎡ · 24.8평", floor: "4/4층 단층", drive: 27, driveNote: "재측정 27분",
+    rooms: "방 3 · 욕실 2", build: "2018.08", parking: "10세대 · 주차 10대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["테라스", "즉시 입주"],
+    desc: "즉시 입주 가능한 넓은 쓰리룸 월세. 채광 좋은 집. 남동향. 융자금 시세대비 30% 이상 표기. 소개글엔 테라스 문구 없음(네이버 테라스 필터로 검색됨).",
+    note: "소개글엔 “월세 100만원(관리비 포함)”으로 적혀 있어요(표시 80만·관리비 20만).", warn: null,
+    photos: [{"s": "images/p-60.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-60.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-61.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}],
+    naver: "2663207634", dabang: null
+  },
+  {
+    id: "NV-2663602661", name: "안중읍 안중리 470-4 복층 테라스 주인세대", addr: "평택시 안중읍 안중리 470-4", deposit: "2,000", rent: 80,
+    fee: "관리비 20만", area: "전용 80㎡ · 24.2평", floor: "4/4층 복층", drive: 27, driveNote: "재측정 27분",
+    rooms: "방 2 · 욕실 2", build: "2017.06", parking: "8가구 · 주차 8대 · 엘리베이터", moveIn: "즉시 입주",
+    badge: "12-20 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "즉시 입주"],
+    desc: "융자 없음. 위치 좋은 복층 테라스 주인세대. 남서향. 풀옵션·즉시입주·전입신고 가능 표기.",
+    note: "융자 없음 표기", warn: null,
+    photos: [{"s": "images/p-62.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 1, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-62.jpg", "c": 2, "r": 2, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 0, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 1, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 2, "r": 0, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 0, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 1, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 2, "r": 1, "cols": 3, "rows": 3}, {"s": "images/p-63.jpg", "c": 0, "r": 2, "cols": 3, "rows": 3}],
+    naver: "2663602661", dabang: null
+  }
+];
+
+const STATUSES = ["미정", "문의전", "문의완료", "보류"];
+const FILTERS = {
+  all: () => true,
+  low: (l) => l.rent <= 80,
+  near: (l) => l.drive <= 30,
+  fav: (l) => localStorage.getItem("fav_" + l.id) === "1",
+  detail: (l) => !!l.rooms
+};
+
+const grid = document.getElementById("grid");
+const emptyEl = document.getElementById("empty");
+const tasteEl = document.getElementById("taste");
+const cards = {};
+let current = "all";
+let sortMode = "rent"; // 기본: 월세 싼순
+
+const CAT_WEIGHT = { dong: 0.2, rent: 0.2, deposit: 0.15, size: 0.1, type: 0.2, drive: 0.15 };
+const CAT_RANK = { dong: 0, type: 1, rent: 2, deposit: 3, size: 4, drive: 5 };
+const TYPE_ORDER = ["type:dup", "type:terrace", "type:new", "type:owner", "type:attic", "type:elev"];
+const REC_BADGE_MIN = 78;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function parseDeposit(v) {
+  const s = String(v);
+  if (s.includes("억")) return (parseFloat(s) || 0) * 10000;
+  return parseInt(s.replace(/,/g, ""), 10) || 0;
+}
+
+function parsePyeong(area) {
+  const m = /([\d.]+)\s*평/.exec(area || "");
+  return m ? parseFloat(m[1]) : 0;
+}
+
+function featuresOf(l) {
+  const f = [];
+  const dong = (l.addr || "").split(" ")[1];
+  if (dong) f.push({ id: "dong:" + dong, cat: "dong", label: dong });
+
+  if (l.rent <= 80) f.push({ id: "rent:low", cat: "rent", label: "월세 80만 이하" });
+  else if (l.rent <= 130) f.push({ id: "rent:mid", cat: "rent", label: "월세 81~130만" });
+  else f.push({ id: "rent:high", cat: "rent", label: "월세 131만+" });
+
+  const dep = parseDeposit(l.deposit);
+  if (dep <= 2000) f.push({ id: "dep:low", cat: "deposit", label: "보증금 2,000만 이하" });
+  else if (dep <= 5000) f.push({ id: "dep:mid", cat: "deposit", label: "보증금 2,000~5,000만" });
+  else f.push({ id: "dep:high", cat: "deposit", label: "보증금 1억+" });
+
+  const py = parsePyeong(l.area);
+  if (py >= 30) f.push({ id: "size:30", cat: "size", label: "30평대+" });
+  else if (py >= 20) f.push({ id: "size:20", cat: "size", label: "20평대" });
+  else f.push({ id: "size:10", cat: "size", label: "10평대" });
+
+  const featText = (l.feat || []).join(" ");
+  const floorText = l.floor || "";
+  const parkText = l.parking || "";
+  const nameText = l.name || "";
+  if (/복층/.test(featText) || /복층/.test(floorText)) f.push({ id: "type:dup", cat: "type", label: "복층" });
+  if (/테라스/.test(featText) || /테라스/.test(nameText)) f.push({ id: "type:terrace", cat: "type", label: "테라스" });
+  if (/주인세대/.test(featText) || /주인세대/.test(nameText)) f.push({ id: "type:owner", cat: "type", label: "주인세대" });
+  if (/다락/.test(featText)) f.push({ id: "type:attic", cat: "type", label: "다락" });
+  if (/신축|준신축/.test(featText)) f.push({ id: "type:new", cat: "type", label: "신축/준신축" });
+  if (/엘리베이터/.test(parkText) && !/없음/.test(parkText)) f.push({ id: "type:elev", cat: "type", label: "엘리베이터" });
+
+  if (l.drive <= 10) f.push({ id: "drive:near", cat: "drive", label: "거리 10분 이내" });
+  else if (l.drive <= 20) f.push({ id: "drive:mid", cat: "drive", label: "거리 11~20분" });
+  else if (l.drive <= 30) f.push({ id: "drive:far", cat: "drive", label: "거리 21~30분" });
+  else f.push({ id: "drive:over", cat: "drive", label: "거리 30분 초과" });
+
+  return f;
+}
+
+function baseScoreOf(l, feats) {
+  let s = 0;
+  s += l.rent <= 80 ? 25 : l.rent <= 130 ? 12 : 0;
+  s += l.drive <= 10 ? 20 : l.drive <= 20 ? 13 : l.drive <= 30 ? 8 : 3;
+  const py = parsePyeong(l.area);
+  s += py >= 16 && py <= 35 ? 15 : py >= 14 ? 8 : 4;
+  const ids = {};
+  feats.forEach((f) => { ids[f.id] = true; });
+  let t = 0;
+  if (ids["type:terrace"]) t += 10;
+  if (ids["type:dup"]) t += 9;
+  if (ids["type:new"]) t += 5;
+  if (ids["type:attic"]) t += 2;
+  if (ids["type:elev"]) t += 2;
+  if (ids["type:owner"]) t += 1;
+  s += Math.min(30, t);
+  s += l.rooms ? 4 : 0;
+  s += l.photos && l.photos.length ? 3 : 0;
+  s += l.warn && l.warn.length ? 0 : 3;
+  return s;
+}
+
+LISTINGS.forEach((l) => {
+  l.feats = featuresOf(l);
+  l.base = baseScoreOf(l, l.feats);
+});
+
+function getVotes() {
+  const map = {};
+  let likes = 0, dislikes = 0;
+  LISTINGS.forEach((l) => {
+    const v = localStorage.getItem("vote_" + l.id);
+    if (v === "like") { map[l.id] = "like"; likes += 1; }
+    else if (v === "dislike") { map[l.id] = "dislike"; dislikes += 1; }
+  });
+  return { map: map, likes: likes, dislikes: dislikes, total: likes + dislikes };
+}
+
+// 좋아요(+)/싫어요(-)로 특징별 선호 가중치를 계산 (라플라스 스무딩 α=1)
+function buildProfile(votes) {
+  const stat = {};
+  LISTINGS.forEach((l) => {
+    const v = votes.map[l.id];
+    if (v !== "like" && v !== "dislike") return;
+    l.feats.forEach((f) => {
+      let s = stat[f.id];
+      if (!s) s = stat[f.id] = { like: 0, dislike: 0, label: f.label, cat: f.cat };
+      if (v === "like") s.like += 1; else s.dislike += 1;
+    });
+  });
+  const weight = {};
+  Object.keys(stat).forEach((id) => {
+    const s = stat[id];
+    weight[id] = (s.like - s.dislike) / (s.like + s.dislike + 2);
+  });
+  return { stat: stat, weight: weight };
+}
+
+// 찾는 조건 기본 점수(0~100) + 취향 선호 점수를 합쳐 추천 점수 계산
+function scoreOf(l, profile) {
+  const w = profile.weight;
+  const byCat = {};
+  const typeVals = [];
+  l.feats.forEach((f) => {
+    const v = w[f.id];
+    if (v === undefined) return;
+    if (f.cat === "type") typeVals.push(v);
+    else byCat[f.cat] = v;
+  });
+  let raw = CAT_WEIGHT.dong * (byCat.dong || 0)
+    + CAT_WEIGHT.rent * (byCat.rent || 0)
+    + CAT_WEIGHT.deposit * (byCat.deposit || 0)
+    + CAT_WEIGHT.size * (byCat.size || 0)
+    + CAT_WEIGHT.drive * (byCat.drive || 0);
+  const nz = typeVals.filter((v) => v !== 0);
+  if (nz.length) raw += CAT_WEIGHT.type * (nz.reduce((a, b) => a + b, 0) / nz.length);
+  const pref = Math.max(0, Math.min(100, 50 + 50 * Math.max(-1, Math.min(1, raw * 1.6))));
+  return { score: Math.max(0, Math.min(100, Math.round(l.base * 0.4 + pref * 0.6))), pref: pref };
+}
+
+function featureGroups(l, weights, positive) {
+  const hit = l.feats.filter((f) => {
+    const w = weights[f.id] || 0;
+    return positive ? w > 0 : w < 0;
+  });
+  if (!hit.length) return [];
+  const groups = [];
+  const dong = hit.find((f) => f.cat === "dong");
+  if (dong) groups.push({ label: dong.label, w: Math.abs(weights[dong.id]), rank: CAT_RANK.dong });
+  const types = hit.filter((f) => f.cat === "type")
+    .sort((a, b) => Math.abs(weights[b.id]) - Math.abs(weights[a.id]) || TYPE_ORDER.indexOf(a.id) - TYPE_ORDER.indexOf(b.id));
+  if (types.length) {
+    const top = types.slice(0, 2).sort((a, b) => TYPE_ORDER.indexOf(a.id) - TYPE_ORDER.indexOf(b.id));
+    groups.push({
+      label: top.map((f) => f.label).join(" "),
+      w: Math.max(...top.map((f) => Math.abs(weights[f.id]))),
+      rank: CAT_RANK.type
+    });
+  }
+  ["rent", "deposit", "size", "drive"].forEach((cat) => {
+    const f = hit.find((x) => x.cat === cat);
+    if (f) groups.push({ label: f.label, w: Math.abs(weights[f.id]), rank: CAT_RANK[cat] });
+  });
+  groups.sort((a, b) => (b.w - a.w) || (a.rank - b.rank));
+  return groups.slice(0, 3).map((g) => g.label);
+}
+
+function buildReason(l, votes, profile) {
+  const v = votes.map[l.id];
+  if (v === "dislike") return "👎 싫어요 누른 매물이라 추천에서 뒤로 보내요";
+  if (v === "like") return "👍 좋아요 누른 매물이에요";
+  const pos = featureGroups(l, profile.weight, true);
+  if (pos.length) return "👍 " + pos.join(" · ") + " 취향과 잘 맞아요";
+  const neg = featureGroups(l, profile.weight, false);
+  if (neg.length) return "👎 " + neg.join(" · ") + " 성향과는 달라요";
+  return l.base >= 60 ? "기본 조건은 무난하게 맞아요" : "기본 조건이 잘 맞지 않아요";
+}
+
+function topKeywords(profile, positive, max) {
+  const stat = profile.stat;
+  const weight = profile.weight;
+  const ids = Object.keys(stat);
+  const cand = [];
+  const types = ids.filter((id) => stat[id].cat === "type" && (positive ? weight[id] > 0 : weight[id] < 0))
+    .sort((a, b) => Math.abs(weight[b]) - Math.abs(weight[a]) || TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+  if (types.length) {
+    const top = types.slice(0, 2).sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+    cand.push({
+      label: top.map((id) => stat[id].label).join(" "),
+      w: Math.max(...top.map((id) => Math.abs(weight[id]))),
+      rank: CAT_RANK.type
+    });
+  }
+  ["dong", "rent", "deposit", "size", "drive"].forEach((cat) => {
+    const list = ids.filter((id) => stat[id].cat === cat && (positive ? weight[id] > 0 : weight[id] < 0))
+      .sort((a, b) => Math.abs(weight[b]) - Math.abs(weight[a]));
+    if (list.length) cand.push({ label: stat[list[0]].label, w: Math.abs(weight[list[0]]), rank: CAT_RANK[cat] });
+  });
+  cand.sort((a, b) => (b.w - a.w) || (a.rank - b.rank));
+  return cand.slice(0, max).map((c) => c.label);
+}
+
+function renderTasteBar(votes, profile) {
+  if (votes.total === 0) {
+    const extra = sortMode === "rec"
+      ? `<p class="taste-note">아직 누른 반응이 없어서 찾는 조건(월세·거리·면적·복층/테라스)에 가까운 순으로 보여드려요.</p>`
+      : "";
+    tasteEl.innerHTML = `<p class="taste-guide">매물에 👍좋아요·👎싫어요를 누르면 취향에 맞는 매물을 추천해 드려요</p>${extra}`;
+    return;
+  }
+  const pos = topKeywords(profile, true, 3);
+  const neg = topKeywords(profile, false, 2);
+  let html = `<p class="taste-count">👍 <b>${votes.likes}</b> · 👎 <b>${votes.dislikes}</b> 기준 취향 분석</p>`;
+  if (pos.length) {
+    html += `<div class="taste-keys"><span class="taste-cap">선호</span>${pos.map((k) => `<span class="taste-key">${esc(k)}</span>`).join("")}</div>`;
+  }
+  if (neg.length) {
+    html += `<div class="taste-keys"><span class="taste-cap">피함</span>${neg.map((k) => `<span class="taste-key neg">${esc(k)}</span>`).join("")}</div>`;
+  }
+  if (!pos.length && !neg.length) {
+    html += `<p class="taste-note">좋아요·싫어요 특징이 서로 상쇄돼 아직 뚜렷한 취향 키워드가 없어요.</p>`;
+  }
+  if (sortMode !== "rec") {
+    html += `<button type="button" class="taste-cta" id="taste-cta">내 스타일 추천순으로 보기</button>`;
+  }
+  tasteEl.innerHTML = html;
+}
+
+function renderTaste() {
+  const votes = getVotes();
+  const profile = buildProfile(votes);
+  const hasVotes = votes.total > 0;
+  LISTINGS.forEach((l) => {
+    const el = cards[l.id];
+    if (!el) return;
+    const box = el.querySelector(".match");
+    const v = votes.map[l.id];
+    const likeBtn = el.querySelector(".vote-like");
+    const dislikeBtn = el.querySelector(".vote-dislike");
+    likeBtn.setAttribute("aria-pressed", v === "like" ? "true" : "false");
+    dislikeBtn.setAttribute("aria-pressed", v === "dislike" ? "true" : "false");
+    el.classList.toggle("is-disliked", v === "dislike");
+    if (!hasVotes) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    const sc = scoreOf(l, profile);
+    const badge = sc.score >= REC_BADGE_MIN && v !== "dislike"
+      ? `<span class="rec-badge"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>추천</span>`
+      : "";
+    box.innerHTML = `<div class="match-head"><span class="match-pct">취향 일치 <b>${sc.score}</b>%</span>${badge}</div>`
+      + `<p class="match-reason">${esc(buildReason(l, votes, profile))}</p>`;
+    box.hidden = false;
+  });
+  renderTasteBar(votes, profile);
+  return { votes: votes, profile: profile };
+}
+
+function sortedListings(votes, profile) {
+  const arr = LISTINGS.map((l, i) => ({ l: l, i: i }));
+  if (sortMode === "rent") {
+    arr.sort((a, b) => (a.l.rent - b.l.rent)
+      || (parseDeposit(a.l.deposit) - parseDeposit(b.l.deposit))
+      || (a.l.drive - b.l.drive) || (a.i - b.i));
+  } else if (sortMode === "near") {
+    arr.sort((a, b) => (a.l.drive - b.l.drive) || (a.i - b.i));
+  } else if (votes.total > 0) {
+    const scores = {};
+    arr.forEach((x) => { scores[x.l.id] = scoreOf(x.l, profile).score; });
+    arr.sort((a, b) => {
+      const da = votes.map[a.l.id] === "dislike" ? 1 : 0;
+      const db = votes.map[b.l.id] === "dislike" ? 1 : 0;
+      if (da !== db) return da - db;
+      return (scores[b.l.id] - scores[a.l.id])
+        || (b.l.base - a.l.base) || (a.l.drive - b.l.drive) || (a.i - b.i);
+    });
+  } else {
+    arr.sort((a, b) => (b.l.base - a.l.base) || (a.l.drive - b.l.drive) || (a.i - b.i));
+  }
+  return arr.map((x) => x.l);
+}
+
+function applySort(anchorId) {
+  const votes = getVotes();
+  const profile = buildProfile(votes);
+  const ordered = sortedListings(votes, profile);
+  const anchorEl = anchorId ? cards[anchorId] : null;
+  const beforeTop = anchorEl ? anchorEl.getBoundingClientRect().top : null;
+  const frag = document.createDocumentFragment();
+  ordered.forEach((l) => frag.appendChild(cards[l.id]));
+  grid.appendChild(frag);
+  if (anchorEl) {
+    const afterTop = anchorEl.getBoundingClientRect().top;
+    if (afterTop !== beforeTop) window.scrollBy(0, afterTop - beforeTop);
+  }
+}
+
+function syncSortChips() {
+  document.querySelectorAll(".sortchip").forEach((c) => {
+    c.setAttribute("aria-pressed", c.dataset.sort === sortMode ? "true" : "false");
+  });
+}
+
+function cardHTML(l) {
+  const photos = l.photos.length
+    ? `<div class="gallery-wrap">
+        <div class="photo-grid" aria-label="${esc(l.name)} 사진">${l.photos.map((p, i) =>
+          `<button type="button" class="photo" data-id="${esc(l.id)}" data-index="${i}" aria-label="${esc(l.name)} 사진 ${i + 1} 크게 보기"><img src="${esc(p.s)}" alt="${esc(l.name)} 사진 ${i + 1}" loading="lazy" decoding="async" style="width:${p.cols * 100}%;height:${p.rows * 100}%;left:${-p.c * 100}%;top:${-p.r * 100}%"></button>`).join("")}</div>
+        <p class="gallery-cap">사진 ${l.photos.length}장 · 사진을 누르면 크게 볼 수 있어요</p>
+      </div>`
+    : `<div class="no-photo"><svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>등록된 사진 없음</div>`;
+
+  const priceCap = ["보증금 / 월세", l.fee, l.rentNote].filter(Boolean).join(" · ");
+
+  const specParts = [l.fee, l.rooms, l.parking, l.build ? l.build + " 준공" : null, l.moveIn].filter(Boolean);
+
+  const flags = [];
+  const driveWarn = l.drive > 30 ? " warn" : "";
+  const driveText = `평택 중심 ${l.drive}분${l.drive > 30 ? " · 30분 초과" : ""}${l.driveNote ? " (" + l.driveNote + ")" : ""}`;
+  flags.push(`<span class="drive${driveWarn}"><svg class="glyph" aria-hidden="true"><use href="#glyph-car"></use></svg>${esc(driveText)}</span>`);
+  if (l.badge) flags.push(`<span class="tag new">${esc(l.badge)}</span>`);
+  if (l.rent <= 80) flags.push(`<span class="tag">월세 80만 이하</span>`);
+  (l.feat || []).forEach((f) => flags.push(`<span class="tag">${esc(f)}</span>`));
+  (l.warn || []).forEach((w) => flags.push(`<span class="tag warn">${esc(w)}</span>`));
+
+  const extra = l.extra ? `
+    <div class="extra">
+      <p class="extra-title">${esc(l.extraTitle || "상세")}</p>
+      <ul>${l.extra.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    </div>` : "";
+
+  const links = [`<span class="idcap">${esc(l.id)}</span>`];
+
+  return `
+  <article class="card" data-id="${esc(l.id)}">
+    <div class="top">
+      <div class="who">
+        <h2 class="title">${esc(l.name)}</h2>
+        <p class="addr">${esc(l.addr)}</p>
+      </div>
+      <button type="button" class="fav" aria-pressed="false" data-id="${esc(l.id)}" aria-label="${esc(l.name)} 찜하기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span class="fav-label">찜</span>
+      </button>
+    </div>
+
+    <div class="price-wrap">
+      <p class="price">${esc(l.deposit)}<span class="slash">/</span>${l.rent}<span class="unit">만</span></p>
+      <p class="price-cap">${esc(priceCap)}</p>
+    </div>
+
+    <p class="meta">${esc(l.area)}<span class="dot">·</span>${esc(l.floor)}</p>
+
+    <div class="flags">${flags.join("")}</div>
+
+    <div class="taste-block">
+      <div class="match" hidden></div>
+      <div class="votes" role="group" aria-label="${esc(l.name)} 스타일 반응">
+        <button type="button" class="vote vote-like" data-id="${esc(l.id)}" data-vote="like" aria-pressed="false">좋아요</button>
+        <button type="button" class="vote vote-dislike" data-id="${esc(l.id)}" data-vote="dislike" aria-pressed="false">싫어요</button>
+      </div>
+    </div>
+
+    ${photos}
+
+    <p class="spec">${esc(specParts.join(" · "))}</p>
+    <p class="desc">${esc(l.desc)}</p>
+    ${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+    ${extra}
+
+    <div class="links">${links.join("")}</div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="status-${esc(l.id)}">진행 상태</label>
+        <div class="box">
+          <select id="status-${esc(l.id)}" data-id="${esc(l.id)}" class="status">
+            ${STATUSES.map((s) => `<option value="${s}">${s}</option>`).join("")}
+          </select>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </div>
+      </div>
+      <div class="field">
+        <label for="memo-${esc(l.id)}">한줄 메모</label>
+        <div class="box">
+          <input id="memo-${esc(l.id)}" type="text" class="memo" data-id="${esc(l.id)}" placeholder="예: 토요일 오전 방문" maxlength="120" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+const linkStash = document.getElementById("link-stash");
+function staticLinks(id, kind) {
+  return Array.from(linkStash.querySelectorAll('a[data-link="' + kind + '"][data-id="' + id + '"]'));
+}
+
+function render() {
+  grid.innerHTML = LISTINGS.map(cardHTML).join("");
+  LISTINGS.forEach((l) => {
+    const el = grid.querySelector('.card[data-id="' + l.id + '"]');
+    cards[l.id] = el;
+    const linksBox = el.querySelector(".links");
+    const idcap = linksBox.querySelector(".idcap");
+    staticLinks(l.id, "card").forEach((a) => linksBox.insertBefore(a, idcap));
+    const favBtn = el.querySelector(".fav");
+    if (localStorage.getItem("fav_" + l.id) === "1") setFavVisual(favBtn, true);
+    const sel = el.querySelector(".status");
+    const savedStatus = localStorage.getItem("status_" + l.id);
+    if (savedStatus && STATUSES.includes(savedStatus)) sel.value = savedStatus;
+    const memo = el.querySelector(".memo");
+    const savedMemo = localStorage.getItem("memo_" + l.id);
+    if (savedMemo !== null) memo.value = savedMemo;
+  });
+}
+
+function setFavVisual(btn, on) {
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.querySelector(".fav-label").textContent = on ? "찜함" : "찜";
+}
+
+function favCount() {
+  return LISTINGS.filter((l) => localStorage.getItem("fav_" + l.id) === "1").length;
+}
+
+let showHidden = false;
+const hiddenToggle = document.getElementById("hidden-toggle");
+
+function isHiddenByVote(l) {
+  return !showHidden && localStorage.getItem("vote_" + l.id) === "dislike";
+}
+
+function hiddenCount() {
+  return LISTINGS.filter((l) => localStorage.getItem("vote_" + l.id) === "dislike").length;
+}
+
+function syncHiddenToggle() {
+  if (!hiddenToggle) return;
+  const n = hiddenCount();
+  hiddenToggle.hidden = n === 0;
+  hiddenToggle.textContent = showHidden ? `숨긴 매물 ${n}건 다시 숨기기` : `숨긴 매물 ${n}건 다시 보기`;
+  hiddenToggle.setAttribute("aria-pressed", showHidden ? "true" : "false");
+}
+
+function updateCounts() {
+  const list = LISTINGS.filter((l) => !isHiddenByVote(l));
+  document.getElementById("n-all").textContent = list.length;
+  document.getElementById("n-low").textContent = list.filter(FILTERS.low).length;
+  document.getElementById("n-near").textContent = list.filter(FILTERS.near).length;
+  document.getElementById("n-fav").textContent = list.filter((l) => localStorage.getItem("fav_" + l.id) === "1").length;
+  document.getElementById("n-detail").textContent = list.filter(FILTERS.detail).length;
+  syncHiddenToggle();
+}
+
+function applyFilter() {
+  let visible = 0;
+  LISTINGS.forEach((l) => {
+    const show = FILTERS[current](l) && !isHiddenByVote(l);
+    cards[l.id].hidden = !show;
+    if (show) visible += 1;
+  });
+  emptyEl.hidden = visible !== 0;
+  emptyEl.textContent = current === "fav"
+    ? "찜한 매물이 아직 없어요. 카드의 찜 버튼을 누르면 여기에 모여요."
+    : (hiddenCount() > 0 && !showHidden ? "조건에 맞는 매물이 없어요. 싫어요로 숨긴 매물은 아래 ‘숨긴 매물 다시 보기’로 볼 수 있어요." : "조건에 맞는 매물이 없어요.");
+  document.querySelectorAll(".chip[data-filter]").forEach((c) => {
+    c.setAttribute("aria-pressed", c.dataset.filter === current ? "true" : "false");
+  });
+  updateCounts();
+}
+
+if (hiddenToggle) {
+  hiddenToggle.addEventListener("click", () => {
+    showHidden = !showHidden;
+    applyFilter();
+  });
+}
+
+document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    current = chip.dataset.filter;
+    applyFilter();
+  });
+});
+
+document.querySelectorAll(".sortchip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    if (sortMode === chip.dataset.sort) return;
+    sortMode = chip.dataset.sort;
+    syncSortChips();
+    renderTaste();
+    applySort();
+  });
+});
+
+tasteEl.addEventListener("click", (e) => {
+  const cta = e.target.closest("#taste-cta");
+  if (!cta) return;
+  sortMode = "rec";
+  syncSortChips();
+  renderTaste();
+  applySort();
+});
+
+grid.addEventListener("click", (e) => {
+  const photo = e.target.closest(".photo");
+  if (photo) {
+    openLightbox(photo.dataset.id, Number(photo.dataset.index) || 0);
+    return;
+  }
+  const btn = e.target.closest(".fav");
+  if (btn) {
+    const id = btn.dataset.id;
+    const on = localStorage.getItem("fav_" + id) !== "1";
+    if (on) localStorage.setItem("fav_" + id, "1");
+    else localStorage.removeItem("fav_" + id);
+    setFavVisual(btn, on);
+    if (current === "fav") applyFilter();
+    else updateCounts();
+    return;
+  }
+  const voteBtn = e.target.closest(".vote");
+  if (voteBtn) {
+    const id = voteBtn.dataset.id;
+    const kind = voteBtn.dataset.vote;
+    const key = "vote_" + id;
+    if (localStorage.getItem(key) === kind) localStorage.removeItem(key);
+    else localStorage.setItem(key, kind);
+    renderTaste();
+    const nowHidden = isHiddenByVote(LISTINGS.find((x) => x.id === id));
+    if (sortMode === "rec") applySort(nowHidden ? null : id);
+    applyFilter();
+  }
+});
+
+grid.addEventListener("change", (e) => {
+  const sel = e.target.closest("select.status");
+  if (!sel) return;
+  localStorage.setItem("status_" + sel.dataset.id, sel.value);
+});
+
+grid.addEventListener("input", (e) => {
+  const input = e.target.closest("input.memo");
+  if (!input) return;
+  const key = "memo_" + input.dataset.id;
+  if (input.value === "") localStorage.removeItem(key);
+  else localStorage.setItem(key, input.value);
+});
+
+// 사진 크게 보기(라이트박스)
+const lb = document.getElementById("lightbox");
+const lbStrip = document.getElementById("lb-strip");
+const lbCount = document.getElementById("lb-count");
+const lbTitle = document.getElementById("lb-title");
+const lbLinks = document.getElementById("lb-links");
+const lbPrev = document.getElementById("lb-prev");
+const lbNext = document.getElementById("lb-next");
+const lbClose = document.getElementById("lb-close");
+let lbPhotos = [];
+let lbIndex = 0;
+let lbOpener = null;
+let lbRaf = 0;
+
+function updateLbCount() {
+  const w = lbStrip.clientWidth || 1;
+  lbIndex = Math.max(0, Math.min(lbPhotos.length - 1, Math.round(lbStrip.scrollLeft / w)));
+  lbCount.textContent = (lbIndex + 1) + " / " + lbPhotos.length;
+  lbPrev.disabled = lbIndex <= 0;
+  lbNext.disabled = lbIndex >= lbPhotos.length - 1;
+}
+
+function openLightbox(id, index) {
+  const l = LISTINGS.find((x) => x.id === id);
+  if (!l || !l.photos || !l.photos.length) return;
+  lbPhotos = l.photos;
+  lbOpener = document.activeElement;
+  lbIndex = Math.max(0, Math.min(l.photos.length - 1, index));
+  lbStrip.innerHTML = l.photos.map((p, i) => {
+    const px = p.cols > 1 ? (p.c / (p.cols - 1)) * 100 : 0;
+    const py = p.rows > 1 ? (p.r / (p.rows - 1)) * 100 : 0;
+    return `<div class="lb-slide"><div class="lb-cell" role="img" aria-label="${esc(l.name)} 사진 ${i + 1}" style="background-image:url('${esc(p.s)}');background-size:${p.cols * 100}% ${p.rows * 100}%;background-position:${px}% ${py}%"></div></div>`;
+  }).join("");
+  lbTitle.textContent = l.name;
+  showLbLinks(l.id);
+  if (localStorage.getItem("lb_last_id") !== l.id) localStorage.setItem("lb_last_id", l.id);
+  if (localStorage.getItem("lb_last_name") !== l.name) localStorage.setItem("lb_last_name", l.name);
+  const multi = l.photos.length > 1;
+  lbPrev.hidden = !multi;
+  lbNext.hidden = !multi;
+  lb.hidden = false;
+  document.documentElement.classList.add("lb-open");
+  requestAnimationFrame(() => {
+    lbStrip.scrollLeft = lbIndex * lbStrip.clientWidth;
+    updateLbCount();
+    lbClose.focus({ preventScroll: true });
+  });
+}
+
+let lbLinksShown = [];
+const lbPromptMore = document.getElementById("lb-prompt-more");
+
+function showLbLinks(id) {
+  lbLinksShown.forEach((a) => linkStash.appendChild(a));
+  lbLinksShown = staticLinks(id, "lb");
+  lbLinksShown.forEach((a) => lbLinks.insertBefore(a, lbPromptMore));
+}
+
+function closeLightbox() {
+  if (lb.hidden) return;
+  lb.hidden = true;
+  lbStrip.innerHTML = "";
+  lbLinksShown.forEach((a) => linkStash.appendChild(a));
+  lbLinksShown = [];
+  document.documentElement.classList.remove("lb-open");
+  if (lbOpener && lbOpener.focus) {
+    try { lbOpener.focus({ preventScroll: true }); } catch (err) {}
+  }
+}
+
+function lbStep(delta) {
+  if (lb.hidden) return;
+  const next = Math.max(0, Math.min(lbPhotos.length - 1, lbIndex + delta));
+  if (next === lbIndex) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  lbStrip.scrollTo({ left: next * lbStrip.clientWidth, behavior: reduce ? "auto" : "smooth" });
+}
+
+lbClose.addEventListener("click", closeLightbox);
+lbPrev.addEventListener("click", () => lbStep(-1));
+lbNext.addEventListener("click", () => lbStep(1));
+lb.addEventListener("click", (e) => {
+  if (e.target === lb) closeLightbox();
+});
+lbStrip.addEventListener("scroll", () => {
+  cancelAnimationFrame(lbRaf);
+  lbRaf = requestAnimationFrame(updateLbCount);
+}, { passive: true });
+window.addEventListener("resize", () => {
+  if (!lb.hidden) lbStrip.scrollLeft = lbIndex * lbStrip.clientWidth;
+});
+document.addEventListener("keydown", (e) => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") lbStep(-1);
+  else if (e.key === "ArrowRight") lbStep(1);
+});
+
+render();
+syncSortChips();
+renderTaste();
+applySort();
+applyFilter();
+</script>
+</body>
+</html>
