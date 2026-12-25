@@ -561,13 +561,13 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 <main class="app">
   <header class="head">
     <h1>평택 테라스 월세</h1>
-    <p class="sub">평택 중심 차로 30분 이내 · 사진 있는 매물 66곳 (2026-12-25 확인 · 안중읍 제외)</p>
+    <p class="sub">평택 중심 차로 30분 이내 · 사진 있는 매물 85곳 · 테라스 아파트(사진 없음) 1곳 (2026-12-26 확인 · 안중읍 제외)</p>
   </header>
 
   <section class="summary" aria-label="찾는 조건">
-    <p class="cond">월세 80만 원 이하 · 평택 중심 차로 30분 이내</p>
-    <p class="cond2">전용 10평대 후반~30평대 · 복층/테라스 우선 · 주인세대 무관</p>
-    <p class="cap">1시간마다 자동으로 새 매물 확인 중 · 2026-12-25 수집 사이트 확대</p>
+    <p class="cond">월세 90만 원 이하 · 평택 중심 차로 30분 이내</p>
+    <p class="cond2">전용 16평 이상~30평대 · 일반 아파트 추가 · 복층/테라스 우선 · 주인세대 무관</p>
+    <p class="cap">1시간마다 자동으로 새 매물 확인 중 · 2026-12-26 일반 아파트 월세 90만 이하 추가</p>
   </section>
 
   <section class="taste" id="taste" aria-label="내 취향 분석" aria-live="polite"></section>
@@ -575,7 +575,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <div class="stickybar" id="stickybar">
   <div class="chips" role="group" aria-label="매물 거르기">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="n-all"></span></button>
-    <button type="button" class="chip" data-filter="low" aria-pressed="false">월세 80만 이하 <span class="n" id="n-low"></span></button>
+    <button type="button" class="chip" data-filter="low" aria-pressed="false">월세 90만 이하 <span class="n" id="n-low"></span></button>
     <button type="button" class="chip" data-filter="near" aria-pressed="false">병원 30분 이내 <span class="n" id="n-near"></span></button>
     <button type="button" class="chip" data-filter="fav" aria-pressed="false">찜한 매물 <span class="n" id="n-fav"></span></button>
     <button type="button" class="chip" data-filter="detail" aria-pressed="false">상세 확인됨 <span class="n" id="n-detail"></span></button>
@@ -599,11 +599,12 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <footer class="foot">
     <button type="button" class="hidden-toggle" id="hidden-toggle" hidden></button>
     <p class="foot-note">
-      차량 시간은 2026-12-19 토요일 낮·2026-12-20 일요일 오후 TMAP 실시간 기준(평택 중심 출발)이라 평일 출퇴근 시간엔 더 길어질 수 있어요. 12-20 30분 권역으로 넓혀 새 매물 21곳을 찾았어요(전부 TMAP 재측정 14~27분). 안중읍 매물 28곳은 2026-12-26에 목록에서 뺐어요. ‘최신순’은 확인·수집 날짜(12-25 → 12-20 → 12-19) 순이고, 같은 날은 매물 번호가 큰 순이에요.<br>
-      ‘상세 확인됨’은 방·욕실 구조와 관리비까지 상세 페이지에서 확인한 매물이에요. 사진이 등록된 매물만 담았어요. 사진이 없어 뺀 매물(신영웰테라스·고덕면 500/230·팽성읍 500/55 등)과 원본 페이지에서 노출이 종료된 매물 2곳은 제외했어요(2026-12-20 확인). ‘12-20 새로 찾음’은 이번 30분 권역 확대 탐색에서 추가된 매물이에요.<br>
+      차량 시간은 2026-12-19 토요일 낮·2026-12-20 일요일 오후·2026-12-26 토요일 아침 TMAP 실시간 기준(평택 중심 출발)이라 평일 출퇴근 시간엔 더 길어질 수 있어요. 12-20 30분 권역으로 넓혀 새 매물 21곳을 찾았어요(전부 TMAP 재측정 14~27분). 안중읍 매물 28곳은 2026-12-26에 목록에서 뺐어요. ‘최신순’은 확인·수집 날짜(12-26 → 12-25 → 12-20 → 12-19) 순이고, 같은 날은 매물 번호가 큰 순이에요.<br>
+      ‘상세 확인됨’은 방·욕실 구조와 관리비까지 상세 페이지에서 확인한 매물이에요. 사진이 등록된 매물만 담았고, 사진이 없어 뺀 매물(고덕면 500/230·팽성읍 500/55 등)과 원본 페이지에서 노출이 종료된 매물 2곳은 제외했어요(2026-12-20 확인). 다만 테라스 있는 아파트(라포르테공도 104동 99T)는 사진이 없어도 넣었어요. ‘12-20 새로 찾음’은 이번 30분 권역 확대 탐색에서 추가된 매물이에요.<br>
       좋아요·싫어요를 누르면 동·가격대·면적·복층/테라스·거리 특징으로 취향을 학습해 추천 점수(0~100)를 계산해요. 점수에는 찾는 조건과 취향이 함께 반영돼요. 싫어요를 누른 매물은 목록에서 바로 숨겨지고, 아래 ‘숨긴 매물 다시 보기’로 되돌릴 수 있어요.<br>
-      사진은 카드 안에 전부 바로 보이고, 누르면 크게 볼 수 있어요. ‘네이버 부동산에서 보기’·‘다방에서 보기’로 원본 매물도 확인할 수 있어요.<br>
-      2026-12-25에 수집 사이트를 넓혔다. 네이버 부동산·다방·직방에서 확인했고, 직방에서 새로 찾은 매물 59곳을 추가했다(모두 사진 있음, 성모병원 차량 7~30분). 그중 안중읍 23곳은 2026-12-26에 목록에서 뺐다. ‘직방 새로 찾음’ 배지·칩으로 모아 볼 수 있고 카드의 ‘직방에서 보기’로 원문을 열 수 있다. 피터팬의 좋은방 구하기는 웹 지도가 열리지 않고 목록 API도 0건만 반환해 이번에 담지 못했다. 안성시는 네이버·다방·직방에서 테라스·복층 월세 매물이 확인되지 않았다. 찜·진행 상태·메모·좋아요·싫어요는 이 화면에 저장돼요.
+      사진은 카드 안에 전부 바로 보이고, 누르면 크게 볼 수 있어요. ‘네이버 부동산에서 보기’·‘다방에서 보기’·‘직방에서 보기’로 원본 매물도 확인할 수 있어요.<br>
+      2026-12-25에 수집 사이트를 넓혔다. 네이버 부동산·다방·직방에서 확인했고, 직방에서 새로 찾은 매물 59곳을 추가했다(모두 사진 있음, 성모병원 차량 7~30분). 그중 안중읍 23곳은 2026-12-26에 목록에서 뺐다. ‘직방 새로 찾음’ 배지·칩으로 모아 볼 수 있고 카드의 ‘직방에서 보기’로 원문을 열 수 있다. 피터팬의 좋은방 구하기는 웹 지도가 열리지 않고 목록 API도 0건만 반환해 이번에 담지 못했다. 안성시는 테라스·복층 필터 검색에서 월세 매물이 확인되지 않았지만, 이번에 라포르테공도 104동 99T 테라스형(2층)을 찾아 넣었다. 찜·진행 상태·메모·좋아요·싫어요는 이 화면에 저장돼요.<br>
+      2026-12-26에는 예산을 월세 90만 원 이하로 넓히고, 네이버 부동산에서 일반 아파트 월세(월세 90만 이하·전용 16평 이상·사진 있음·성모병원 차량 30분 이내·안중읍 제외) 19곳을 새로 찾았다. 테라스·복층 아파트는 사진이 없어도 담았고, 라포르테공도 104동 99T(테라스형 2층) 1곳이 들어왔다. ‘월세 90만 이하’ 칩과 ‘아파트’ 태그로 모아 볼 수 있고, 새 매물은 ‘최신순’에서 맨 위에 뜬다(배지 ‘12-26 아파트 새로 찾음’). 일반 아파트 중 사진이 없는 매물과 전용 16평 미만은 이번에도 담지 않았다. 신영평택비전지웰테라스 504동(2억/90)은 12-26 확인 결과 노출이 종료됐다.
     </p>
     <a class="prompt" href="prompt:평택 테라스 월세 미니앱에서 찜한 매물들 확인해줘">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
@@ -704,6 +705,26 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="link" data-id="ZB-51833570" data-link="card" href="https://www.zigbang.com/home/villa/items/51833570">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51835714" data-link="card" href="https://www.zigbang.com/home/villa/items/51835714">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51836097" data-link="card" href="https://www.zigbang.com/home/villa/items/51836097">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669466749" data-link="card" href="https://fin.land.naver.com/articles/2669466749">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669465302" data-link="card" href="https://fin.land.naver.com/articles/2669465302">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667649702" data-link="card" href="https://fin.land.naver.com/articles/2667649702">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666597408" data-link="card" href="https://fin.land.naver.com/articles/2666597408">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2666980010" data-link="card" href="https://fin.land.naver.com/articles/2666980010">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2670311232" data-link="card" href="https://fin.land.naver.com/articles/2670311232">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2670050342" data-link="card" href="https://fin.land.naver.com/articles/2670050342">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2670247992" data-link="card" href="https://fin.land.naver.com/articles/2670247992">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669419384" data-link="card" href="https://fin.land.naver.com/articles/2669419384">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667607507" data-link="card" href="https://fin.land.naver.com/articles/2667607507">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669690764" data-link="card" href="https://fin.land.naver.com/articles/2669690764">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2670163708" data-link="card" href="https://fin.land.naver.com/articles/2670163708">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669964956" data-link="card" href="https://fin.land.naver.com/articles/2669964956">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669642120" data-link="card" href="https://fin.land.naver.com/articles/2669642120">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664702934" data-link="card" href="https://fin.land.naver.com/articles/2664702934">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669735125" data-link="card" href="https://fin.land.naver.com/articles/2669735125">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669457811" data-link="card" href="https://fin.land.naver.com/articles/2669457811">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2664276298" data-link="card" href="https://fin.land.naver.com/articles/2664276298">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2669563909" data-link="card" href="https://fin.land.naver.com/articles/2669563909">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="NV-2667535325" data-link="card" href="https://fin.land.naver.com/articles/2667535325">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
 <!-- 라이트박스용 -->
   <a class="lb-link" data-id="DB-60207831" data-link="lb" href="https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04">다방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2668057552" data-link="lb" href="https://fin.land.naver.com/articles/2668057552">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -771,6 +792,26 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="lb-link" data-id="ZB-51833570" data-link="lb" href="https://www.zigbang.com/home/villa/items/51833570">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51835714" data-link="lb" href="https://www.zigbang.com/home/villa/items/51835714">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51836097" data-link="lb" href="https://www.zigbang.com/home/villa/items/51836097">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669466749" data-link="lb" href="https://fin.land.naver.com/articles/2669466749">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669465302" data-link="lb" href="https://fin.land.naver.com/articles/2669465302">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667649702" data-link="lb" href="https://fin.land.naver.com/articles/2667649702">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666597408" data-link="lb" href="https://fin.land.naver.com/articles/2666597408">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2666980010" data-link="lb" href="https://fin.land.naver.com/articles/2666980010">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2670311232" data-link="lb" href="https://fin.land.naver.com/articles/2670311232">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2670050342" data-link="lb" href="https://fin.land.naver.com/articles/2670050342">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2670247992" data-link="lb" href="https://fin.land.naver.com/articles/2670247992">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669419384" data-link="lb" href="https://fin.land.naver.com/articles/2669419384">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667607507" data-link="lb" href="https://fin.land.naver.com/articles/2667607507">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669690764" data-link="lb" href="https://fin.land.naver.com/articles/2669690764">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2670163708" data-link="lb" href="https://fin.land.naver.com/articles/2670163708">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669964956" data-link="lb" href="https://fin.land.naver.com/articles/2669964956">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669642120" data-link="lb" href="https://fin.land.naver.com/articles/2669642120">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664702934" data-link="lb" href="https://fin.land.naver.com/articles/2664702934">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669735125" data-link="lb" href="https://fin.land.naver.com/articles/2669735125">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669457811" data-link="lb" href="https://fin.land.naver.com/articles/2669457811">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2664276298" data-link="lb" href="https://fin.land.naver.com/articles/2664276298">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2669563909" data-link="lb" href="https://fin.land.naver.com/articles/2669563909">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="NV-2667535325" data-link="lb" href="https://fin.land.naver.com/articles/2667535325">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
 </div>
 
 <script>
@@ -1087,7 +1128,7 @@ const LISTINGS = [
     rooms: "방 3 · 욕실 2", build: "2019.11", parking: "447세대 · 주차 562대", moveIn: "즉시 입주",
     badge: "12-20 새로 찾음",
     feat: ["복층", "아파트", "즉시 입주"],
-    desc: "미군 렌탈·귀한 타입, 인테리어, 시스템에어컨, 중문 등. 남향. 전 세대 테라스 단지. 보증금 350 / 월세 350만 원으로 예산(월세 80만 원 이하)을 크게 넘어요.",
+    desc: "미군 렌탈·귀한 타입, 인테리어, 시스템에어컨, 중문 등. 남향. 전 세대 테라스 단지. 보증금 350 / 월세 350만 원으로 예산(월세 90만 원 이하)을 크게 넘어요.",
     note: "보증금 350·월세 350만 원으로 예산보다 크게 높은 매물이에요.", warn: null,
     photos: [{"s":"images/p-20.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":1,"r":0,"cols":4,"rows":4}],
     naver: "2666853819", dabang: null
@@ -1570,13 +1611,273 @@ const LISTINGS = [
     naver: null, dabang: null, zigbang: "51836097",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51836097 · 전용 83.46㎡(25.2평) · 3/4층 · 쓰리룸 · 욕실 2 · 북향 · 도시형생활주택", "사용승인 20170123 · 주차 34대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 전자레인지, 싱크대, 신발장, 옷장, 침대, 책장, 책상", "중개: 골든키공인중개사사무소 이선영 · 01057591802", "12-25 직방에서 확인 · 성모병원 차량 22분(10.3km, TMAP 실시간) · 사진 12장"]
+  },
+  {
+    id: "NV-2669466749", name: "동삭동 평택센트럴자이3단지 321동", addr: "평택시 동삭동 852 (평택센트럴자이3단지)", deposit: "1억", rent: 85,
+    fee: "관리비 22만", area: "전용 59.51㎡ · 18평", floor: "24/29층", drive: 12,
+    rooms: "방 3 · 욕실 2", build: "2019.01", parking: "2,324세대 · 주차 2,815대", moveIn: "2027-02 중순 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급", "대단지"],
+    desc: "평택센트럴자이3단지 24층 남동향 59.51㎡(18평). 투인원 에어컨, 2월 중순 입주 협의. 전면동·상가·버스 이용이 편해요.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-66.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    naver: "2669466749", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669466749 · 전용 59.51㎡(18평) · 공급 80.39㎡ · 24/29층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.01.25 · 2,324세대 · 주차 2,815대(1.21/세대) · 계단식 · 지역난방(열병합) · GS건설", "관리비 월평균 18만 7,277원(고지 22만 3,876원) · 중개보수 최대 55만원", "입주 2027년 2월 중순 협의", "중개: 자이3단지금빛공인중개사사무소 김양주 · 031-692-9500 / 010-2300-9188", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(7.4km), TMAP · 사진 8장"]
+  },
+  {
+    id: "NV-2669465302", name: "비전동 동아동백 101동", addr: "평택시 비전동 828 (동아동백)", deposit: "1억 3,200", rent: 20,
+    fee: "관리비 20만", area: "전용 58.3㎡ · 17.6평", floor: "고층/17층", drive: 12,
+    rooms: "방 2 · 욕실 1", build: "1994.11", parking: "213세대 · 계단식", moveIn: "2027-02 하순 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "리모델링"],
+    desc: "비전동 동아동백 17층 남향 58.3㎡(17.6평). 대출 없는 리모델링 집, 덕동초 바로 앞. 2월 하순 입주 협의.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-66.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    naver: "2669465302", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669465302 · 전용 58.3㎡(17.6평) · 공급 78.7㎡ · 고층/17층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1994.11.11 (33년차) · 213세대 · 계단식 · 개별난방(도시가스) · 동아건설 · 주차 0대(표기)", "관리비 월평균 16만 148원 · 중개보수 최대 45만원", "입주 2027년 2월 하순 협의", "중개: 금호랜드공인중개사사무소 황나은 · 031-652-5989 / 010-3217-3318", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(4.1km), TMAP · 사진 7장"]
+  },
+  {
+    id: "NV-2667649702", name: "비전동 은행아파트 105동", addr: "평택시 비전동 800-1 (은행아파트)", deposit: "1,000", rent: 80,
+    fee: "관리비 7만", area: "전용 59.41㎡ · 18평", floor: "2/5층", drive: 12,
+    rooms: "방 3 · 욕실 1", build: "1991.06", parking: "300세대 · 계단식", moveIn: "2027-02-27 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "올수리", "풀옵션"],
+    desc: "은행아파트 2층 남향 59.41㎡(18평). 샷시 포함 올수리, 벽걸이·스탠드 에어컨 2대, 쇼파·TV·냉장고·세탁기 등 풀옵션.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-66.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    naver: "2667649702", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2667649702 · 전용 59.41㎡(18평) · 공급 73.32㎡ · 2/5층 · 방 3 · 욕실 1 · 남향 · 단층", "사용승인 1991.06.29 (36년차) · 300세대 · 계단식 · 개별난방(도시가스) · 주차 0대(표기)", "관리비 월평균 7만 7,723원(고지 7만원) · 중개보수 최대 30만원", "입주 2027년 2월 27일 협의", "중개: 호박공인중개사사무소 권오숙 · 031-655-4985 / 010-4629-2777", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(3.6km), TMAP · 사진 4장"]
+  },
+  {
+    id: "NV-2666597408", name: "비전동 한미아파트 A동", addr: "평택시 비전동 812 (한미아파트)", deposit: "1,000", rent: 80,
+    fee: null, area: "전용 79.8㎡ · 24.1평", floor: "저층/9층", drive: 11,
+    rooms: "방 3 · 욕실 2", build: "1993.03", parking: "56세대 · 주차 44대 · 복도식", moveIn: "2027-04-15 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "분리형"],
+    desc: "비전동 한미아파트 저층 남향 79.8㎡(24.1평) 분리형 쓰리룸. 엘리베이터 있고 주차 가능, 버스정류장 인접.",
+    note: "관리비는 매물에 표기돼 있지 않아요.", warn: null,
+    photos: [{"s":"images/p-67.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    naver: "2666597408", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2666597408 · 전용 79.8㎡(24.1평) · 공급 111.85㎡ · 저층/9층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 1993.03.23 (34년차) · 56세대 · 주차 44대(0.78/세대) · 복도식 · 개별난방(도시가스) · 대옥주택", "관리비 정보는 상세에 표기돼 있지 않음 · 중개보수 최대 48만원", "입주 2027년 4월 15일 협의", "중개: 한백부동산공인중개사사무소 장선희 · 031-657-5401 / 010-8335-5401", "12-26 네이버 부동산에서 확인 · 성모병원 차량 11분(4.1km), TMAP · 사진 10장(원본 18장 중)"]
+  },
+  {
+    id: "NV-2666980010", name: "칠원동 평택지제역동문굿모닝힐맘시티1단지 109동", addr: "평택시 칠원동 542 (평택지제역동문굿모닝힐맘시티1단지)", deposit: "1억 9,000", rent: 20,
+    fee: "관리비 15만", area: "전용 59.71㎡ · 18.1평", floor: "저층/24층", drive: 10,
+    rooms: "방 3 · 욕실 2", build: "2019.08", parking: "852세대 · 주차 938대", moveIn: "2027-03-19 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급", "대단지"],
+    desc: "평택지제역동문굿모닝힐맘시티1단지 저층 남동향 59.71㎡(18.1평). 무융자, 탁 트인 전망, 3월 입주 협의.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-67.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    naver: "2666980010", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2666980010 · 전용 59.71㎡(18.1평) · 공급 82.34㎡ · 저층/24층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.08.27 (8년차) · 852세대 · 주차 938대(1.1/세대) · 계단식 · 지역난방(열병합) · 동문건설", "관리비 월평균 22만 657원(고지 15만원) · 중개보수 최대 63만원", "입주 2027년 3월 19일 협의", "중개: 동문탑공인중개사사무소 정연희 · 031-664-2455 / 010-2287-1572", "12-26 네이버 부동산에서 확인 · 성모병원 차량 10분(5.9km), TMAP · 사진 10장(원본 13장 중)"]
+  },
+  {
+    id: "NV-2670311232", name: "고덕동 고덕국제신도시제일풍경채센텀3차 1304동", addr: "평택시 고덕동 2518-1 (고덕국제신도시제일풍경채센텀3차)", deposit: "2억 5,000", rent: 60,
+    fee: "관리비 28만", area: "전용 84.92㎡ · 25.7평", floor: "17/27층", drive: 15,
+    rooms: "방 3 · 욕실 2", build: "2023.02", parking: "820세대 · 주차 1,071대", moveIn: "2027-02-01 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축", "초품아"],
+    desc: "고덕국제신도시 제일풍경채센텀3차 17층 남향 84.92㎡(25.7평). 시스템에어컨 풀, 초품아 단지, 2월 1일 협의 입주.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-68.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":2,"cols":4,"rows":4}],
+    naver: "2670311232", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2670311232 · 전용 84.92㎡(25.7평) · 공급 112.64㎡ · 17/27층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2023.02.21 (4년차) · 820세대 · 주차 1,071대(1.3/세대) · 계단식 · 지역난방(열병합) · 제일건설", "관리비 월평균 31만 8,975원(고지 28만원) · 중개보수 최대 93만원", "입주 2027년 2월 1일 협의", "중개: 고덕탑공인중개사사무소 인지은 · 031-667-9007 / 010-3576-7120", "12-26 네이버 부동산에서 확인 · 성모병원 차량 15분(7.5km), TMAP · 사진 2장"]
+  },
+  {
+    id: "NV-2670050342", name: "고덕동 신안인스빌시그니처 273동", addr: "평택시 고덕동 1897-3 (신안인스빌시그니처)", deposit: "1억 9,900", rent: 70,
+    fee: "관리비 20만", area: "전용 84.03㎡ · 25.4평", floor: "2/23층", drive: 20,
+    rooms: "방 3 · 욕실 2", build: "2020.04", parking: "613세대 · 주차 787대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급", "반전세"],
+    desc: "고덕 신안인스빌시그니처 2층 남동향 84.03㎡(25.4평) 반전세. 조건 조율 가능, 즉시 입주 협의.",
+    note: "목록에는 1억 7,900/94 ~ 2억 9,000/58 범위로 올라와 있고, 상세 기준 1억 9,900/70이에요.", warn: null,
+    photos: [{"s":"images/p-68.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    naver: "2670050342", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2670050342 · 전용 84.03㎡(25.4평) · 공급 108.33㎡ · 2/23층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2020.04.27 (7년차) · 613세대 · 주차 787대(1.28/세대) · 계단식 · 지역난방(열병합) · (주)신안", "관리비 월평균 30만 5,259원(고지 20만원) · 중개보수 최대 80만원", "입주 즉시 입주 협의", "중개: 9시고덕파라곤공인중개사사무소 이윤나 · 031-665-6567 / 010-8920-2848", "12-26 네이버 부동산에서 확인 · 성모병원 차량 20분(7.9km), TMAP · 사진 4장"]
+  },
+  {
+    id: "NV-2670247992", name: "고덕동 호반써밋고덕신도시 823동", addr: "평택시 고덕동 2619-1 (호반써밋고덕신도시)", deposit: "1억 5,000", rent: 50,
+    fee: "정액관리비 17만", area: "전용 84.96㎡ · 25.7평", floor: "중층/18층", drive: 17,
+    rooms: "방 3 · 욕실 2", build: "2021.10", parking: "658세대 · 주차 925대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "반전세", "즉시 입주"],
+    desc: "호반써밋고덕신도시 823동 중층 남동향 84.96㎡(25.7평) 반전세. 방 4개, 냉장고·세탁기·침대 풀옵션. 법인 가능·전입 불가 표기.",
+    note: "목록에는 2,000/200 ~ 1억 5,000/50 범위로 올라와 있고, 상세 기준 1억 5,000/50이에요. 소개글에 ‘법인가 전입x’로 적혀 있어요.", warn: ["전입신고 불가"],
+    photos: [{"s":"images/p-68.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    naver: "2670247992", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2670247992 · 전용 84.96㎡(25.7평) · 공급 110.67㎡ · 중층/18층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2021.10.19 (6년차) · 658세대 · 주차 925대(1.4/세대) · 계단식 · 지역난방(열병합) · (주)호반산업", "관리비 월평균 29만 2,706원(정액 17만원) · 중개보수 최대 60만원", "입주 즉시 입주 협의", "중개: 고덕힐스테이트공인중개사사무소 박형근 · 031-665-5550 / 010-2242-6655", "12-26 네이버 부동산에서 확인 · 성모병원 차량 17분(6.6km), TMAP · 사진 10장(원본 12장 중)"]
+  },
+  {
+    id: "NV-2669419384", name: "고덕동 고덕국제신도시파라곤 104동", addr: "평택시 고덕동 1904-2 (고덕국제신도시파라곤)", deposit: "2억 5,000", rent: 50,
+    fee: "관리비 20만", area: "전용 71.37㎡ · 21.6평", floor: "저층/25층", drive: 16,
+    rooms: "방 3 · 욕실 2", build: "2019.06", parking: "752세대 · 주차 1,106대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "반전세", "즉시 입주"],
+    desc: "고덕국제신도시파라곤 104동 저층 남동향 71.37㎡(21.6평) 반전세. 시스템에어컨 4대, 보증금·월세 조정 가능.",
+    note: null, warn: ["융자금 시세대비 30% 이상"],
+    photos: [{"s":"images/p-69.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    naver: "2669419384", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669419384 · 전용 71.37㎡(21.6평) · 공급 92.36㎡ · 저층/25층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.06.14 (8년차) · 752세대 · 주차 1,106대(1.47/세대) · 계단식 · 지역난방(열병합) · 동양건설산업·라인산업", "관리비 월평균 24만 9,551원(고지 20만원) · 중개보수 최대 90만원", "입주 즉시 입주 협의", "중개: 풍경채단지내공인중개사사무소 박영철 · 031-647-6830 / 010-2897-2357", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.1km), TMAP · 사진 7장"]
+  },
+  {
+    id: "NV-2667607507", name: "고덕동 신안인스빌시그니처 272동", addr: "평택시 고덕동 1897-3 (신안인스빌시그니처)", deposit: "2억", rent: 90,
+    fee: "관리비 25만", area: "전용 96.9㎡ · 29.3평", floor: "2/23층", drive: 20,
+    rooms: "방 3 · 욕실 2", build: "2020.04", parking: "613세대 · 주차 787대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "대형평수", "즉시 입주"],
+    desc: "신안인스빌시그니처 2층 남동향 96.9㎡(29.3평). 고덕 안에서 드문 대형 평수, 시스템에어컨 3대.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-69.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    naver: "2667607507", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2667607507 · 전용 96.9㎡(29.3평) · 공급 122.48㎡ · 2/23층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2020.04.27 (7년차) · 613세대 · 주차 787대(1.28/세대) · 계단식 · 지역난방(열병합) · (주)신안", "관리비 월평균 35만 1,984원(고지 25만원) · 중개보수 최대 87만원", "입주 즉시 입주 협의", "중개: 9시고덕파라곤공인중개사사무소 이윤나 · 031-665-6567 / 010-8920-2848", "12-26 네이버 부동산에서 확인 · 성모병원 차량 20분(7.9km), TMAP · 사진 6장"]
+  },
+  {
+    id: "NV-2669690764", name: "서정동 세경아파트 1동", addr: "평택시 서정동 794 (세경아파트)", deposit: "1,000", rent: 80,
+    fee: "관리비 10만", area: "전용 54.63㎡ · 16.5평", floor: "4/5층", drive: 16,
+    rooms: "방 2 · 욕실 1", build: "1987.07", parking: "420세대 · 계단식", moveIn: "2027-02-20 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "인테리어"],
+    desc: "서정동 세경아파트 4층 남향 54.63㎡(16.5평). 샷시 포함 풀인테리어, 투인원 에어컨·세탁기·침대 옵션. 2월 20일 협의 입주.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-70.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    naver: "2669690764", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669690764 · 전용 54.63㎡(16.5평) · 공급 62.64㎡ · 4/5층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1987.07.13 (40년차) · 420세대 · 계단식 · 개별난방(도시가스) · 세경건설 · 주차 0대(표기)", "관리비 월평균 8만 4,374원(고지 10만원) · 중개보수 최대 30만원", "입주 2027년 2월 20일 협의", "중개: 고덕현공인중개사무소 김현정 · 031-662-7772 / 010-6707-1989", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.8km), TMAP · 사진 6장"]
+  },
+  {
+    id: "NV-2670163708", name: "서정동 세경아파트 3동", addr: "평택시 서정동 794 (세경아파트)", deposit: "1,000", rent: 70,
+    fee: "관리비 9만", area: "전용 54.63㎡ · 16.5평", floor: "저층/5층", drive: 16,
+    rooms: "방 2 · 욕실 1", build: "1987.07", parking: "420세대 · 주차 134대 · 계단식", moveIn: "즉시 입주",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "리모델링", "즉시 입주"],
+    desc: "서정동 세경아파트 저층 남향 54.63㎡(16.5평). 즉시 입주, 입주청소 완료, 리모델링된 방 2개.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-70.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    naver: "2670163708", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2670163708 · 전용 54.63㎡(16.5평) · 공급 62.64㎡ · 저층/5층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1987.07.13 (40년차) · 420세대 · 주차 134대 · 계단식 · 개별난방(도시가스) · 세경건설", "관리비 월평균 8만 4,374원(고지 9만 139원) · 중개보수 최대 30만원", "입주 즉시 입주", "중개: 두리공인중개사사무소 인혜진 · 010-9885-1253", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.8km), TMAP · 사진 3장"]
+  },
+  {
+    id: "NV-2669964956", name: "지산동 건영아파트 111동", addr: "평택시 지산동 1094 (건영아파트)", deposit: "1억 1,000", rent: 10,
+    fee: "관리비 15만", area: "전용 53.58㎡ · 16.2평", floor: "7/8층", drive: 16,
+    rooms: "방 2 · 욕실 1", build: "1993.03", parking: "562세대 · 주차 213대 · 복도식", moveIn: "2027-03-29 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "반전세", "LH 가능"],
+    desc: "지산동 건영아파트 7층 남향 53.58㎡(16.2평) 반전세. 부분수리, LH 가능, 3월 입주 협의.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-70.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    naver: "2669964956", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669964956 · 전용 53.58㎡(16.2평) · 공급 67.99㎡ · 7/8층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1993.03.29 (34년차) · 562세대 · 주차 213대(0.37/세대) · 복도식 · 개별난방(도시가스) · (주)건영", "관리비 월평균 13만 8,704원(고지 15만원) · 중개보수 최대 36만원", "입주 2027년 3월 29일 협의", "중개: 건영공인중개사사무소 강희순 · 031-667-9999 / 010-9949-5780", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(8.4km), TMAP · 사진 6장"]
+  },
+  {
+    id: "NV-2669642120", name: "장안동 브레인시티2BL로제비앙엘가더퍼스트 213동", addr: "평택시 장안동 760 (브레인시티2BL로제비앙엘가더퍼스트)", deposit: "1억", rent: 60,
+    fee: null, area: "전용 59.96㎡ · 18.1평", floor: "3/19층", drive: 18,
+    rooms: "방 3 · 욕실 2", build: "2026.07", parking: "1,700세대 · 주차 2,346대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축", "풀옵션"],
+    desc: "브레인시티2BL 213동 3층 남서향 59.96㎡(18.1평). 시스템에어컨 4대 등 풀옵션, 초등학교 1분 거리.",
+    note: "전매제한 단지예요(거래가능일 2026-07-18). 관리비는 상세에 표기돼 있지 않아요.", warn: null,
+    photos: [{"s":"images/p-71.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    naver: "2669642120", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669642120 · 전용 59.96㎡(18.1평) · 공급 81.89㎡ · 3/19층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2026.07.29 (1년차) · 1,700세대 · 주차 2,346대(1.38/세대) · 계단식 · 지역난방(열병합) · 로제비앙건설", "관리비: 상세 표기 없음(확인 어려움) · 중개보수 최대 48만원 · 전매제한(거래가능일 2026-07-18)", "입주 즉시 입주 협의", "중개: 대광스타공인중개사사무소 최현희 · 031-666-6071 / 010-4900-8955", "12-26 네이버 부동산에서 확인 · 성모병원 차량 18분(7.1km), TMAP · 사진 4장"]
+  },
+  {
+    id: "NV-2664702934", name: "장안동 브레인시티2BL로제비앙엘가더퍼스트 211동", addr: "평택시 장안동 760 (브레인시티2BL로제비앙엘가더퍼스트)", deposit: "1억", rent: 60,
+    fee: "정액관리비 18만 9,000", area: "전용 84.99㎡ · 25.7평", floor: "27/35층", drive: 18,
+    rooms: "방 3 · 욕실 2", build: "2026.07", parking: "1,700세대 · 주차 2,346대", moveIn: "2026-10-10 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축", "반전세"],
+    desc: "브레인시티2BL 211동 27층 남서향 84.99㎡(25.7평) 반전세. 인기 A타입, 시스템에어컨 4대, 중문·드레스룸·팬트리.",
+    note: "전매제한 단지예요(거래가능일 2026-07-18).", warn: null,
+    photos: [{"s":"images/p-71.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    naver: "2664702934", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2664702934 · 전용 84.99㎡(25.7평) · 공급 115.09㎡ · 27/35층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2026.07.29 (1년차) · 1,700세대 · 주차 2,346대(1.38/세대) · 계단식 · 지역난방(열병합) · 로제비앙건설", "정액관리비 18만 9,000원 · 중개보수 최대 48만원 · 전매제한(거래가능일 2026-07-18)", "입주 2026년 10월 10일 협의", "중개: 브레인퀸공인중개사사무소 김내희 · 031-662-4983 / 010-4827-7516", "12-26 네이버 부동산에서 확인 · 성모병원 차량 18분(7.1km), TMAP · 사진 10장(원본 14장 중)"]
+  },
+  {
+    id: "NV-2669735125", name: "합정동 평택뉴비전엘크루 104동", addr: "평택시 합정동 소사3지구4블록 (평택뉴비전엘크루)", deposit: "7,000", rent: 70,
+    fee: "관리비 18만", area: "전용 74.83㎡ · 22.6평", floor: "저층/27층", drive: 17,
+    rooms: "방 3 · 욕실 2", build: "2021.10", parking: "1,396세대 · 주차 1,675대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급", "즉시 입주"],
+    desc: "평택뉴비전엘크루 104동 저층 남동향 74.83㎡(22.6평). 시스템에어컨 2대, 전망 좋음, 시청·스타필드·상권 인접.",
+    note: null, warn: ["융자금 시세대비 30% 이상"],
+    photos: [{"s":"images/p-72.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    naver: "2669735125", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669735125 · 전용 74.83㎡(22.6평) · 공급 98.03㎡ · 저층/27층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2021.10.26 (6년차) · 1,396세대 · 주차 1,675대(1.2/세대) · 계단식 · 개별난방(도시가스) · 대우조선해양건설", "관리비 월평균 18만 9,122원(고지 18만원) · 중개보수 최대 42만원", "입주 즉시 입주 협의", "중개: SK미소공인중개사사무소 백남정 · 031-657-1122 / 010-8896-1182", "12-26 네이버 부동산에서 확인 · 성모병원 차량 17분(7.8km), TMAP · 사진 1장"]
+  },
+  {
+    id: "NV-2669457811", name: "팽성읍 화이트캐슬1단지(도시형) 107동", addr: "평택시 팽성읍 송화리 247-14 (화이트캐슬1단지)", deposit: "1,000", rent: 90,
+    fee: "관리비 7만", area: "전용 83.42㎡ · 25.2평", floor: "저층/3층", drive: 16,
+    rooms: "방 3 · 욕실 2", build: "2006.12", parking: "51세대 · 주차 61대 · 계단식", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "도시형생활주택", "즉시 입주"],
+    desc: "팽성읍 화이트캐슬1단지 저층 남서향 83.42㎡(25.2평). 조용한 저층 단지, 주차 여유, 즉시 입주 협의. 캠프 험프리스 인근.",
+    note: "네이버에 아파트로 분류되지만 도시형생활주택(저층 다세대·렌탈하우스) 단지예요.", warn: null,
+    photos: [{"s":"images/p-72.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    naver: "2669457811", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669457811 · 전용 83.42㎡(25.2평) · 공급 91.74㎡ · 저층/3층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2006.12.07 (21년차) · 51세대 · 주차 61대(1.19/세대) · 계단식 · 개별난방(도시가스) · (주)성영종합건설", "고지 관리비 7만원 · 중개보수 최대 30만원", "입주 즉시 입주 협의", "중개: 크라운험프리스공인중개사사무소 박정균 · 031-658-7368 / 010-3420-3897", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(9.7km), TMAP · 사진 10장(원본 13장 중)"]
+  },
+  {
+    id: "NV-2664276298", name: "죽백동 평택소사벌반도유보라아이비파크1단지 101동", addr: "평택시 죽백동 722 (평택소사벌반도유보라아이비파크1단지)", deposit: "1억 6,000", rent: 60,
+    fee: "관리비 27만", area: "전용 74.93㎡ · 22.7평", floor: "중층/24층", drive: 12,
+    rooms: "방 3 · 욕실 2", build: "2016.12", parking: "630세대 · 주차 760대", moveIn: "2027-05-07 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급"],
+    desc: "소사벌 반도유보라아이비파크1단지 중층 남향 74.93㎡(22.7평). 탁 트인 뷰, 관리 잘 된 깨끗한 집. 5월 7일 협의 입주.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-72.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    naver: "2664276298", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2664276298 · 전용 74.93㎡(22.7평) · 공급 98.76㎡ · 중층/24층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2016.12.23 (11년차) · 630세대 · 주차 760대(1.2/세대) · 계단식 · 지역난방(열병합) · 반도건설", "관리비 월평균 26만 7,395원(고지 27만원) · 중개보수 최대 66만원", "입주 2027년 5월 7일 협의", "중개: 반도클래스공인중개사사무소 윤경옥 · 031-656-0061 / 010-2499-4836", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(4.4km), TMAP · 사진 3장"]
+  },
+  {
+    id: "NV-2669563909", name: "지제동 지제역더샵센트럴시티 109동", addr: "평택시 지제동 (지제역더샵센트럴시티)", deposit: "2억", rent: 60,
+    fee: "관리비 20만", area: "전용 84.92㎡ · 25.7평", floor: "저층/27층", drive: 4,
+    rooms: "방 3 · 욕실 2", build: "2022.04", parking: "1,999세대 · 주차 2,502대", moveIn: "2027-02 하순 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "신축급", "대단지"],
+    desc: "지제역더샵센트럴시티 109동 저층 남향 84.92㎡(25.7평) 반전세. 정남향, 중문·시스템에어컨 5대, 4억 무융자.",
+    note: null, warn: null,
+    photos: [{"s":"images/p-72.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-73.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    naver: "2669563909", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2669563909 · 전용 84.92㎡(25.7평) · 공급 110.58㎡ · 저층/27층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2022.04.25 (5년차) · 1,999세대 · 주차 2,502대(1.25/세대) · 계단식 · 지역난방(열병합) · 포스코건설", "관리비 월평균 29만 9,184원(고지 20만원) · 중개보수 최대 78만원", "입주 2027년 2월 하순 협의", "중개: 코너센시티이현이공인중개사사무소 이현이 · 031-664-2991 / 010-6611-2991", "12-26 네이버 부동산에서 확인 · 성모병원 차량 4분(1.8km), TMAP · 사진 2장"]
+  },
+  {
+    id: "NV-2667535325", name: "공도읍 라포르테공도 104동 99T 테라스", addr: "안성시 공도읍 만정리 358-23 (라포르테공도)", deposit: "5,000", rent: 80,
+    fee: "관리비 14만", area: "전용 76.34㎡ · 23.1평", floor: "테라스형(2층)/25층", drive: 28,
+    rooms: "방 3 · 욕실 2", build: "2025.06", parking: "986세대 · 주차 1,186대", moveIn: "즉시 입주 협의",
+    badge: "12-26 아파트 새로 찾음",
+    feat: ["아파트", "테라스", "신축"],
+    desc: "라포르테공도 104동 99T 테라스형(2층) 남서향 76.34㎡(23.1평). 넓은 테라스, 시스템에어컨 2대, 빌트인 냉장고·오븐. 등록된 사진은 아직 없어요.",
+    note: "등록된 사진이 없어 원본 링크에서 확인해야 해요.", warn: null,
+    photos: [],
+    naver: "2667535325", dabang: null,
+    extraTitle: "상세 확인 내용",
+    extra: ["네이버 매물번호 2667535325 · 전용 76.34㎡(23.1평) · 공급 99.39㎡ · 테라스형(2층)/25층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2025.06.11 (2년차) · 986세대 · 주차 1,186대(1.2/세대) · 계단식 · 개별난방(도시가스) · 건영", "관리비 월평균 20만 7,840원(고지 14만원) · 중개보수 최대 39만원", "입주 즉시 입주 협의 · 99T 테라스형은 2층 세대", "중개: 공도센트럴파크공인중개사사무소 김이준 · 031-618-3337 / 010-5778-3733", "12-26 네이버 부동산에서 확인 · 성모병원 차량 28분(11.8km), TMAP · 사진 0장(등록된 사진 없음)"]
   }
 ];
 
 const STATUSES = ["미정", "문의전", "문의완료", "보류"];
 const FILTERS = {
   all: () => true,
-  low: (l) => l.rent <= 80,
+  low: (l) => l.rent <= 90,
   near: (l) => l.drive <= 30,
   fav: (l) => localStorage.getItem("fav_" + l.id) === "1",
   detail: (l) => !!l.rooms,
@@ -1601,7 +1902,12 @@ function esc(s) {
 
 function parseDeposit(v) {
   const s = String(v);
-  if (s.includes("억")) return (parseFloat(s) || 0) * 10000;
+  if (s.includes("억")) {
+    const p = s.split("억");
+    const eok = parseFloat(p[0]) || 0;
+    const man = parseInt((p[1] || "").replace(/[^0-9]/g, ""), 10) || 0;
+    return eok * 10000 + man;
+  }
   return parseInt(s.replace(/,/g, ""), 10) || 0;
 }
 
@@ -1615,8 +1921,8 @@ function featuresOf(l) {
   const dong = (l.addr || "").split(" ")[1];
   if (dong) f.push({ id: "dong:" + dong, cat: "dong", label: dong });
 
-  if (l.rent <= 80) f.push({ id: "rent:low", cat: "rent", label: "월세 80만 이하" });
-  else if (l.rent <= 130) f.push({ id: "rent:mid", cat: "rent", label: "월세 81~130만" });
+  if (l.rent <= 90) f.push({ id: "rent:low", cat: "rent", label: "월세 90만 이하" });
+  else if (l.rent <= 130) f.push({ id: "rent:mid", cat: "rent", label: "월세 91~130만" });
   else f.push({ id: "rent:high", cat: "rent", label: "월세 131만+" });
 
   const dep = parseDeposit(l.deposit);
@@ -1650,7 +1956,7 @@ function featuresOf(l) {
 
 function baseScoreOf(l, feats) {
   let s = 0;
-  s += l.rent <= 80 ? 25 : l.rent <= 130 ? 12 : 0;
+  s += l.rent <= 90 ? 25 : l.rent <= 130 ? 12 : 0;
   s += l.drive <= 10 ? 20 : l.drive <= 20 ? 13 : l.drive <= 30 ? 8 : 3;
   const py = parsePyeong(l.area);
   s += py >= 16 && py <= 35 ? 15 : py >= 14 ? 8 : 4;
@@ -1944,7 +2250,7 @@ function cardHTML(l) {
           `<button type="button" class="photo" data-id="${esc(l.id)}" data-index="${i}" aria-label="${esc(l.name)} 사진 ${i + 1} 크게 보기"><img src="${esc(p.s)}" alt="${esc(l.name)} 사진 ${i + 1}" loading="lazy" decoding="async" style="width:${p.cols * 100}%;height:${p.rows * 100}%;left:${-p.c * 100}%;top:${-p.r * 100}%"></button>`).join("")}</div>
         <p class="gallery-cap">사진 ${l.photos.length}장 · 사진을 누르면 크게 볼 수 있어요</p>
       </div>`
-    : `<div class="no-photo"><svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>등록된 사진 없음</div>`;
+    : `<div class="no-photo"><svg class="glyph" aria-hidden="true"><use href="#glyph-image"></use></svg>등록된 사진 없음(원본 링크에서 확인)</div>`;
 
   const priceCap = ["보증금 / 월세", l.fee, l.rentNote].filter(Boolean).join(" · ");
 
@@ -1955,7 +2261,7 @@ function cardHTML(l) {
   const driveText = `성모병원 ${l.drive}분${l.drive > 30 ? " · 30분 초과" : ""}${l.driveNote ? " (" + l.driveNote + ")" : ""}`;
   flags.push(`<span class="drive${driveWarn}"><svg class="glyph" aria-hidden="true"><use href="#glyph-car"></use></svg>${esc(driveText)}</span>`);
   if (l.badge) flags.push(`<span class="tag new">${esc(l.badge)}</span>`);
-  if (l.rent <= 80) flags.push(`<span class="tag">월세 80만 이하</span>`);
+  if (l.rent <= 90) flags.push(`<span class="tag">월세 90만 이하</span>`);
   (l.feat || []).forEach((f) => flags.push(`<span class="tag">${esc(f)}</span>`));
   (l.warn || []).forEach((w) => flags.push(`<span class="tag warn">${esc(w)}</span>`));
 
