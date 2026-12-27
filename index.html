@@ -64,7 +64,11 @@ button, input, select { font: inherit; color: inherit; }
   line-height: 1.2;
   text-wrap: balance;
 }
-.head .sub { margin: 4px 0 0; font-size: 13px; color: var(--quiet); }
+.head-row { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.head .sub { margin: 0; font-size: 13px; color: var(--quiet); }
+.refresh-btn { min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 2px rgb(0 0 0 / .06); transition: transform .12s ease-out; flex: 0 0 auto; }
+.refresh-btn .glyph { width: 16px; height: 16px; }
+.refresh-btn:active { transform: scale(.97); }
 
 .summary {
   margin-top: 14px;
@@ -561,13 +565,19 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 <main class="app">
   <header class="head">
     <h1>평택 테라스 월세</h1>
-    <p class="sub">평택 중심 차로 30분 이내 · 사진 있는 매물 85곳 · 테라스 아파트(사진 없음) 1곳 (2026-12-26 확인 · 안중읍 제외)</p>
+    <div class="head-row">
+      <p class="sub" id="updated-line">마지막 업데이트: 2026-12-27 09:40 (1시간마다 자동 확인) · 사진 있는 매물 95곳 · 테라스 아파트(사진 없음) 1곳</p>
+      <a class="refresh-btn" href="prompt:평택 테라스 월세 지금 새로 확인해서 업데이트해줘">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        수동 업데이트
+      </a>
+    </div>
   </header>
 
   <section class="summary" aria-label="찾는 조건">
     <p class="cond">월세 90만 원 이하 · 평택 중심 차로 30분 이내</p>
     <p class="cond2">전용 16평 이상~30평대 · 일반 아파트 추가 · 복층/테라스 우선 · 주인세대 무관</p>
-    <p class="cap">1시간마다 자동으로 새 매물 확인 중 · 2026-12-26 일반 아파트 월세 90만 이하 추가</p>
+    <p class="cap">1시간마다 자동으로 새 매물 확인 중 · 2026-12-27 직방 새 매물 14곳 추가 · 노출 종료 4곳 정리 · 사진 전부 반영</p>
   </section>
 
   <section class="taste" id="taste" aria-label="내 취향 분석" aria-live="polite"></section>
@@ -604,7 +614,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
       좋아요·싫어요를 누르면 동·가격대·면적·복층/테라스·거리 특징으로 취향을 학습해 추천 점수(0~100)를 계산해요. 점수에는 찾는 조건과 취향이 함께 반영돼요. 싫어요를 누른 매물은 목록에서 바로 숨겨지고, 아래 ‘숨긴 매물 다시 보기’로 되돌릴 수 있어요.<br>
       사진은 카드 안에 전부 바로 보이고, 누르면 크게 볼 수 있어요. ‘네이버 부동산에서 보기’·‘다방에서 보기’·‘직방에서 보기’로 원본 매물도 확인할 수 있어요.<br>
       2026-12-25에 수집 사이트를 넓혔다. 네이버 부동산·다방·직방에서 확인했고, 직방에서 새로 찾은 매물 59곳을 추가했다(모두 사진 있음, 성모병원 차량 7~30분). 그중 안중읍 23곳은 2026-12-26에 목록에서 뺐다. ‘직방 새로 찾음’ 배지·칩으로 모아 볼 수 있고 카드의 ‘직방에서 보기’로 원문을 열 수 있다. 피터팬의 좋은방 구하기는 웹 지도가 열리지 않고 목록 API도 0건만 반환해 이번에 담지 못했다. 안성시는 테라스·복층 필터 검색에서 월세 매물이 확인되지 않았지만, 이번에 라포르테공도 104동 99T 테라스형(2층)을 찾아 넣었다. 찜·진행 상태·메모·좋아요·싫어요는 이 화면에 저장돼요.<br>
-      2026-12-26에는 예산을 월세 90만 원 이하로 넓히고, 네이버 부동산에서 일반 아파트 월세(월세 90만 이하·전용 16평 이상·사진 있음·성모병원 차량 30분 이내·안중읍 제외) 19곳을 새로 찾았다. 테라스·복층 아파트는 사진이 없어도 담았고, 라포르테공도 104동 99T(테라스형 2층) 1곳이 들어왔다. ‘월세 90만 이하’ 칩과 ‘아파트’ 태그로 모아 볼 수 있고, 새 매물은 ‘최신순’에서 맨 위에 뜬다(배지 ‘12-26 아파트 새로 찾음’). 일반 아파트 중 사진이 없는 매물과 전용 16평 미만은 이번에도 담지 않았다. 신영평택비전지웰테라스 504동(2억/90)은 12-26 확인 결과 노출이 종료됐다.
+      2026-12-26에는 예산을 월세 90만 원 이하로 넓히고, 네이버 부동산에서 일반 아파트 월세(월세 90만 이하·전용 16평 이상·사진 있음·성모병원 차량 30분 이내·안중읍 제외) 19곳을 새로 찾았다. 테라스·복층 아파트는 사진이 없어도 담았고, 라포르테공도 104동 99T(테라스형 2층) 1곳이 들어왔다. ‘월세 90만 이하’ 칩과 ‘아파트’ 태그로 모아 볼 수 있고, 새 매물은 ‘최신순’에서 맨 위에 뜬다(배지 ‘12-26 아파트 새로 찾음’). 일반 아파트 중 사진이 없는 매물과 전용 16평 미만은 이번에도 담지 않았다. 신영평택비전지웰테라스 504동(2억/90)은 12-26 확인 결과 노출이 종료됐다.<br>
+      2026-12-27 오전 수동 새로고침에서 직방 매물을 다시 확인했다. 원문에서 노출이 끝난 기존 직방 매물 4곳(용이동 583-2·고덕동 2269-5·동삭동 복층·합정동 737-32)은 목록에서 뺐고, 새로 올라온 직방 매물 14곳(테라스·복층 4곳 포함)을 추가했다(배지 ‘12-27 직방 새로 찾음’). 또 모든 매물의 사진을 10장 상한 없이 원문에 있는 대로 다 넣었다(총 1,279장).
     </p>
     <a class="prompt" href="prompt:평택 테라스 월세 미니앱에서 찜한 매물들 확인해줘">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
@@ -670,10 +681,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="link" data-id="NV-2666853819" data-link="card" href="https://fin.land.naver.com/articles/2666853819">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="NV-2664267027" data-link="card" href="https://fin.land.naver.com/articles/2664267027">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51146053" data-link="card" href="https://www.zigbang.com/home/villa/items/51146053">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="link" data-id="ZB-51156036" data-link="card" href="https://www.zigbang.com/home/villa/items/51156036">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51413327" data-link="card" href="https://www.zigbang.com/home/villa/items/51413327">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51427999" data-link="card" href="https://www.zigbang.com/home/villa/items/51427999">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="link" data-id="ZB-51534875" data-link="card" href="https://www.zigbang.com/home/villa/items/51534875">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51553401" data-link="card" href="https://www.zigbang.com/home/villa/items/51553401">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51576755" data-link="card" href="https://www.zigbang.com/home/villa/items/51576755">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51603990" data-link="card" href="https://www.zigbang.com/home/villa/items/51603990">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -689,14 +698,12 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="link" data-id="ZB-51750403" data-link="card" href="https://www.zigbang.com/home/villa/items/51750403">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51755732" data-link="card" href="https://www.zigbang.com/home/villa/items/51755732">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51756243" data-link="card" href="https://www.zigbang.com/home/villa/items/51756243">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="link" data-id="ZB-51778780" data-link="card" href="https://www.zigbang.com/home/villa/items/51778780">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51781713" data-link="card" href="https://www.zigbang.com/home/villa/items/51781713">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51781724" data-link="card" href="https://www.zigbang.com/home/villa/items/51781724">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51785917" data-link="card" href="https://www.zigbang.com/home/villa/items/51785917">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51800438" data-link="card" href="https://www.zigbang.com/home/villa/items/51800438">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51813427" data-link="card" href="https://www.zigbang.com/home/villa/items/51813427">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51813642" data-link="card" href="https://www.zigbang.com/home/villa/items/51813642">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="link" data-id="ZB-51814334" data-link="card" href="https://www.zigbang.com/home/villa/items/51814334">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51814724" data-link="card" href="https://www.zigbang.com/home/villa/items/51814724">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51823266" data-link="card" href="https://www.zigbang.com/home/villa/items/51823266">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="ZB-51823295" data-link="card" href="https://www.zigbang.com/home/villa/items/51823295">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -725,6 +732,20 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="link" data-id="NV-2664276298" data-link="card" href="https://fin.land.naver.com/articles/2664276298">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="NV-2669563909" data-link="card" href="https://fin.land.naver.com/articles/2669563909">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="link" data-id="NV-2667535325" data-link="card" href="https://fin.land.naver.com/articles/2667535325">네이버 부동산에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51847039" data-link="card" href="https://www.zigbang.com/home/villa/items/51847039">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51845946" data-link="card" href="https://www.zigbang.com/home/villa/items/51845946">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51841810" data-link="card" href="https://www.zigbang.com/home/villa/items/51841810">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51843249" data-link="card" href="https://www.zigbang.com/home/villa/items/51843249">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51808863" data-link="card" href="https://www.zigbang.com/home/villa/items/51808863">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51853091" data-link="card" href="https://www.zigbang.com/home/villa/items/51853091">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51847021" data-link="card" href="https://www.zigbang.com/home/villa/items/51847021">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51856206" data-link="card" href="https://www.zigbang.com/home/villa/items/51856206">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51856354" data-link="card" href="https://www.zigbang.com/home/villa/items/51856354">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51856799" data-link="card" href="https://www.zigbang.com/home/villa/items/51856799">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51856884" data-link="card" href="https://www.zigbang.com/home/villa/items/51856884">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51849955" data-link="card" href="https://www.zigbang.com/home/villa/items/51849955">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51856733" data-link="card" href="https://www.zigbang.com/home/villa/items/51856733">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="link" data-id="ZB-51594395" data-link="card" href="https://www.zigbang.com/home/villa/items/51594395">직방에서 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
 <!-- 라이트박스용 -->
   <a class="lb-link" data-id="DB-60207831" data-link="lb" href="https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04">다방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2668057552" data-link="lb" href="https://fin.land.naver.com/articles/2668057552">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -757,10 +778,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="lb-link" data-id="NV-2666853819" data-link="lb" href="https://fin.land.naver.com/articles/2666853819">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2664267027" data-link="lb" href="https://fin.land.naver.com/articles/2664267027">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51146053" data-link="lb" href="https://www.zigbang.com/home/villa/items/51146053">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="lb-link" data-id="ZB-51156036" data-link="lb" href="https://www.zigbang.com/home/villa/items/51156036">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51413327" data-link="lb" href="https://www.zigbang.com/home/villa/items/51413327">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51427999" data-link="lb" href="https://www.zigbang.com/home/villa/items/51427999">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="lb-link" data-id="ZB-51534875" data-link="lb" href="https://www.zigbang.com/home/villa/items/51534875">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51553401" data-link="lb" href="https://www.zigbang.com/home/villa/items/51553401">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51576755" data-link="lb" href="https://www.zigbang.com/home/villa/items/51576755">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51603990" data-link="lb" href="https://www.zigbang.com/home/villa/items/51603990">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -776,14 +795,12 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="lb-link" data-id="ZB-51750403" data-link="lb" href="https://www.zigbang.com/home/villa/items/51750403">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51755732" data-link="lb" href="https://www.zigbang.com/home/villa/items/51755732">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51756243" data-link="lb" href="https://www.zigbang.com/home/villa/items/51756243">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="lb-link" data-id="ZB-51778780" data-link="lb" href="https://www.zigbang.com/home/villa/items/51778780">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51781713" data-link="lb" href="https://www.zigbang.com/home/villa/items/51781713">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51781724" data-link="lb" href="https://www.zigbang.com/home/villa/items/51781724">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51785917" data-link="lb" href="https://www.zigbang.com/home/villa/items/51785917">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51800438" data-link="lb" href="https://www.zigbang.com/home/villa/items/51800438">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51813427" data-link="lb" href="https://www.zigbang.com/home/villa/items/51813427">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51813642" data-link="lb" href="https://www.zigbang.com/home/villa/items/51813642">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
-  <a class="lb-link" data-id="ZB-51814334" data-link="lb" href="https://www.zigbang.com/home/villa/items/51814334">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51814724" data-link="lb" href="https://www.zigbang.com/home/villa/items/51814724">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51823266" data-link="lb" href="https://www.zigbang.com/home/villa/items/51823266">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="ZB-51823295" data-link="lb" href="https://www.zigbang.com/home/villa/items/51823295">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
@@ -811,12 +828,25 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   <a class="lb-link" data-id="NV-2669457811" data-link="lb" href="https://fin.land.naver.com/articles/2669457811">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2664276298" data-link="lb" href="https://fin.land.naver.com/articles/2664276298">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2669563909" data-link="lb" href="https://fin.land.naver.com/articles/2669563909">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51847039" data-link="lb" href="https://www.zigbang.com/home/villa/items/51847039">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51845946" data-link="lb" href="https://www.zigbang.com/home/villa/items/51845946">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51841810" data-link="lb" href="https://www.zigbang.com/home/villa/items/51841810">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51843249" data-link="lb" href="https://www.zigbang.com/home/villa/items/51843249">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51808863" data-link="lb" href="https://www.zigbang.com/home/villa/items/51808863">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51853091" data-link="lb" href="https://www.zigbang.com/home/villa/items/51853091">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51847021" data-link="lb" href="https://www.zigbang.com/home/villa/items/51847021">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51856206" data-link="lb" href="https://www.zigbang.com/home/villa/items/51856206">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51856354" data-link="lb" href="https://www.zigbang.com/home/villa/items/51856354">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51856799" data-link="lb" href="https://www.zigbang.com/home/villa/items/51856799">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51856884" data-link="lb" href="https://www.zigbang.com/home/villa/items/51856884">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51849955" data-link="lb" href="https://www.zigbang.com/home/villa/items/51849955">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51856733" data-link="lb" href="https://www.zigbang.com/home/villa/items/51856733">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
+  <a class="lb-link" data-id="ZB-51594395" data-link="lb" href="https://www.zigbang.com/home/villa/items/51594395">직방에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
   <a class="lb-link" data-id="NV-2667535325" data-link="lb" href="https://fin.land.naver.com/articles/2667535325">네이버 부동산에서 사진 더 보기<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></a>
 </div>
 
 <script>
 const LISTINGS = [
-
   {
     id: "DB-60207831", name: "세교동 신축 복층 테라스", addr: "평택시 세교동", deposit: "1,000", rent: 120,
     fee: "관리비 20만", area: "전용 84.79㎡ · 25.6평", floor: "4/4층 복층", drive: 7,
@@ -824,7 +854,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "신축", "풀옵션"],
     desc: "지제역 차량 5분. 신축 투룸 복층 테라스(테1), 풀옵션. 다방에서만 확인된 매물이에요.",
     note: null, warn: null,
-    photos: [{"s":"images/p-01.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-01.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-01.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":4,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: "https://www.dabangapp.com/map/house?detail_type=room&detail_id=6b13be719e1f7c2fb200dd04"
   },
   {
@@ -834,7 +864,7 @@ const LISTINGS = [
     feat: ["대형 테라스", "다세대"],
     desc: "투룸 대형 테라스, 평택역 도보 15분.",
     note: "전용 12.9평으로 찾는 평수(16평~)보다 작아요 · 사진은 같은 구조 다른 호실", warn: null,
-    photos: [{"s":"images/p-02.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-01.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-01.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":4,"r":0,"cols":5,"rows":5}],
     naver: "2668057552", dabang: null
   },
   {
@@ -844,7 +874,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대"],
     desc: "고덕국제신도시 신동아파밀리에 앞, 테라스가 멋진 복층 주인세대. 서향. 엘리베이터 표기 없음.",
     note: null, warn: null,
-    photos: [{"s":"images/p-02.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-02.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-02.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":3,"r":3,"cols":5,"rows":5}],
     naver: "2668451516", dabang: null
   },
   {
@@ -854,7 +884,7 @@ const LISTINGS = [
     feat: ["다락방"],
     desc: "다락방 냉난방 가능, 폴리싱타일, 컨디션 좋음. 남동향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-03.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-03.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-02.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-02.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":4,"r":1,"cols":5,"rows":5}],
     naver: "2668138853", dabang: null
   },
   {
@@ -864,7 +894,7 @@ const LISTINGS = [
     feat: ["테라스", "1.5룸"],
     desc: "테라스 있는 1.5룸, 혼자 넓게 사용. 남동향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-04.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":2,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-03.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: "2666407839", dabang: null
   },
   {
@@ -874,7 +904,7 @@ const LISTINGS = [
     feat: ["테라스"],
     desc: "P5 바로 앞 테라스 실매물. 남향.",
     note: null, warn: ["전입신고 불가"],
-    photos: [{"s":"images/p-04.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-04.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-03.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-03.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2668401651", dabang: null
   },
   {
@@ -884,7 +914,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "환하고 전망 좋음, 풀옵션, 청소 완료. 남동향. 소개글엔 테라스 문구 없음(네이버 테라스 필터로 검색됨).",
     note: null, warn: null,
-    photos: [{"s":"images/p-05.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-04.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: "2667673613", dabang: null
   },
   {
@@ -894,7 +924,7 @@ const LISTINGS = [
     feat: ["복층 다락"],
     desc: "복층 다락방 냉난방 가능, 건조기 포함, 깨끗한 집. 남동향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-05.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-05.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-04.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-04.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2665018134", dabang: null
   },
   {
@@ -904,7 +934,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "반전세 가능"],
     desc: "쓰리룸에 테라스, 주인세대, 반전세 가능. 남동향. 집주인 확인매물.",
     note: null, warn: null,
-    photos: [{"s":"images/p-06.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-06.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-05.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-05.jpg","c":3,"r":4,"cols":5,"rows":5}],
     naver: "2666348104", dabang: null
   },
   {
@@ -914,7 +944,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대"],
     desc: "넓은 주인세대 복층 테라스, 화장실 2, 남향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-07.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-05.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":3,"r":2,"cols":5,"rows":5}],
     naver: "2668582682", dabang: null
   },
   {
@@ -924,7 +954,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "풀옵션"],
     desc: "넓은 쓰리룸 복층 구조(3층 방 2·화 1, 4층 방 1·화 1), 테라스, 풀옵션. 남향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-07.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-07.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":1,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-06.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-06.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2668261007", dabang: null
   },
   {
@@ -934,7 +964,7 @@ const LISTINGS = [
     feat: ["복층"],
     desc: "넓은 투룸 복층, 화장실 2, 층고 높음, 남서향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-08.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-08.jpg","c":3,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-07.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-07.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: "2665795767", dabang: null
   },
   {
@@ -944,7 +974,7 @@ const LISTINGS = [
     feat: ["복층", "주인세대"],
     desc: "복층 주인세대, 조용하고 깨끗한 집. 남동향. 엘리베이터 표기 없음.",
     note: null, warn: null,
-    photos: [{"s":"images/p-09.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-08.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: "2667629425", dabang: null
   },
   {
@@ -954,7 +984,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "신축급", "즉시 입주"],
     desc: "넓은 주인세대 복층 테라스. 남동향. 집주인 확인매물(2026-12-14).",
     note: null, warn: null,
-    photos: [{"s":"images/p-09.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-09.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-08.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-08.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":4,"r":1,"cols":5,"rows":5}],
     naver: "2668008758", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: [
@@ -973,7 +1003,7 @@ const LISTINGS = [
     feat: ["복층 테라스"],
     desc: "복층테라스, 화장실 2, 에어컨 3대, 중문. 방 수는 확인되지 않았어요.",
     note: null, warn: null,
-    photos: [{"s":"images/p-10.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-10.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-09.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-09.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":4,"r":0,"cols":5,"rows":5}],
     naver: "2668867450", dabang: null
   },
   {
@@ -985,7 +1015,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "신축", "즉시 입주"],
     desc: "쓰리룸 복층 + 테라스 신축. 시스템에어컨 3대, 주차 14대. 동향. 삼성 셔틀정류장 도보 15분.",
     note: "소개글엔 “월세 150만원(관리비포함)”으로 적혀 있어요(표시 140만).", warn: null,
-    photos: [{"s":"images/p-11.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-11.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-10.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-10.jpg","c":4,"r":4,"cols":5,"rows":5}],
     naver: "2669036629", dabang: null
   },
   {
@@ -996,7 +1026,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "즉시 입주"],
     desc: "현촌지구 컨디션 좋은 주인세대 복층, 삼성 셔틀 앞. 남향.",
     note: "소개글엔 관리비 10만원으로 적혀 있어요(기본정보 15만원).", warn: null,
-    photos: [{"s":"images/p-12.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-11.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":4,"r":2,"cols":5,"rows":5}],
     naver: "2668441011", dabang: null
   },
   {
@@ -1007,7 +1037,7 @@ const LISTINGS = [
     feat: ["큰 단독테라스", "신축급", "풀옵션"],
     desc: "큰 단독테라스 + 풀옵션 쓰리룸. 청북IC, 마켓컬리 도보 10분. 남동향. 관리비 외 전기·LPG 별도.",
     note: null, warn: null,
-    photos: [{"s":"images/p-12.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-12.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-13.jpg","c":1,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-11.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-11.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2665286494", dabang: null
   },
   {
@@ -1018,7 +1048,7 @@ const LISTINGS = [
     feat: ["베란다형 테라스", "풀옵션", "즉시 입주"],
     desc: "풀옵션(가전·가구·에어컨·커튼), 방 3·화 2, 즉시 입주. 큰 베란다형 테라스. 북동향. 엘리베이터 표기 없음.",
     note: null, warn: null,
-    photos: [{"s":"images/p-14.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-14.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-14.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-14.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-14.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-14.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-12.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":4,"r":2,"cols":5,"rows":5}],
     naver: "2666410087", dabang: null
   },
   {
@@ -1029,7 +1059,7 @@ const LISTINGS = [
     feat: ["테라스", "다락방", "신축", "즉시 입주"],
     desc: "신축 첫입주, 다락방, 테라스. 남동향. 함박산 공원 인근. (12-19엔 사진이 없어 빠졌다가 12-20 사진 14장 확인)",
     note: null, warn: null,
-    photos: [{"s":"images/p-15.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-12.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-12.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":3,"r":0,"cols":5,"rows":5}],
     naver: "2666207774", dabang: null
   },
   {
@@ -1040,7 +1070,7 @@ const LISTINGS = [
     feat: ["테라스", "풀옵션"],
     desc: "넓은 방 3·화장실 2, 풀옵션, 서정리역 도보권, 수변공원 인접. 남향. 소개글엔 테라스 문구 없음(네이버 테라스 필터로 검색됨).",
     note: "전용 46.41㎡(약 14평)로 찾는 평수(16평~)보다 작아요. (12-19엔 사진이 없어 빠졌다가 12-20 사진 12장 확인)", warn: null,
-    photos: [{"s":"images/p-15.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-15.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-13.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":0,"r":3,"cols":5,"rows":5}],
     naver: "2664643142", dabang: null
   },
   {
@@ -1052,7 +1082,7 @@ const LISTINGS = [
     feat: ["복층", "풀옵션"],
     desc: "깨끗한 복층 포룸(방 4·거실 2·화장실 3), 풀옵션, 평택삼성캠퍼스 수변라인 인근. 남동향.",
     note: "소개글엔 월세 250만·주차 5대로 적혀 있어요(표시 240만·3대).", warn: null,
-    photos: [{"s":"images/p-16.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-16.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-13.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-13.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":0,"r":2,"cols":5,"rows":5}],
     naver: "2668432323", dabang: null
   },
   {
@@ -1064,7 +1094,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "즉시 입주"],
     desc: "고덕초 인근 예쁜 주인세대 복층+테라스. 남동향. 즉시 입주.",
     note: "소개글엔 “월세 190만원(관리비포함)”으로 적혀 있어요(표시 181만).", warn: null,
-    photos: [{"s":"images/p-17.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":2,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-14.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-14.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2665403533", dabang: null
   },
   {
@@ -1075,7 +1105,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "즉시 입주"],
     desc: "3룸3화 복층테라스 주인세대, 함박산공원, 모든 방 에어컨. 북서향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-17.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-17.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":0,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-15.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":4,"r":3,"cols":5,"rows":5}],
     naver: "2667561544", dabang: null
   },
   {
@@ -1086,7 +1116,7 @@ const LISTINGS = [
     feat: ["복층", "풀옵션", "즉시 입주"],
     desc: "완전 풀옵션 방 3·화 3, 복층. 남향. 소형견 1마리 가능(원상회복), 텃밭 공터. 2009년 준공.",
     note: "엘리베이터 표기 없음 · 소형견 가능 표기(원상회복 조건)", warn: null,
-    photos: [{"s":"images/p-18.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-18.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-15.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-15.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":1,"r":1,"cols":5,"rows":5}],
     naver: "2662975514", dabang: null
   },
   {
@@ -1097,7 +1127,7 @@ const LISTINGS = [
     feat: ["복층", "즉시 입주"],
     desc: "도보권 복층 3룸·2화, 넓은 방, 공간 분리 잘된 집. 남서향.",
     note: null, warn: null,
-    photos: [{"s":"images/p-18.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":0,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-16.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: "2664105386", dabang: null
   },
   {
@@ -1108,7 +1138,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "즉시 입주"],
     desc: "컨디션 최상 2룸·3화장실 복층·테라스 주인세대. 남향. 서정리역 도보 10분(566m). 즉시 입주.",
     note: null, warn: null,
-    photos: [{"s":"images/p-19.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-19.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-16.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-16.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":4,"r":1,"cols":5,"rows":5}],
     naver: "2663313514", dabang: null
   },
   {
@@ -1119,7 +1149,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "오피스텔", "즉시 입주"],
     desc: "복층, 넓은 테라스, 풀옵션 3룸 오피스텔. 서향. 송탄역 도보 14분(846m).",
     note: "소개글에 “전입 안되요”라고 적혀 있어요.", warn: ["전입신고 불가"],
-    photos: [{"s":"images/p-20.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-17.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-17.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: "2667278356", dabang: null
   },
   {
@@ -1130,7 +1160,7 @@ const LISTINGS = [
     feat: ["복층", "아파트", "즉시 입주"],
     desc: "미군 렌탈·귀한 타입, 인테리어, 시스템에어컨, 중문 등. 남향. 전 세대 테라스 단지. 보증금 350 / 월세 350만 원으로 예산(월세 90만 원 이하)을 크게 넘어요.",
     note: "보증금 350·월세 350만 원으로 예산보다 크게 높은 매물이에요.", warn: null,
-    photos: [{"s":"images/p-20.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-20.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-18.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: "2666853819", dabang: null
   },
   {
@@ -1141,7 +1171,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "즉시 입주"],
     desc: "밝은 남향 테라스 있는 넓은 복층. 에어컨 3대 풀옵션. 즉시 입주. 같은 건물 다른 호실.",
     note: null, warn: null,
-    photos: [{"s":"images/p-21.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-21.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-18.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: "2664267027", dabang: null
   },
   {
@@ -1152,23 +1182,10 @@ const LISTINGS = [
     feat: ["테라스", "풀옵션"],
     desc: "남서향 · 은행,마트, 관공서, 병원 ,버스 정류장등 편의 시설 인접하여 좋아요 최신 자재로 넓은 거실과 고급스런 인테리어로 살고싶은 집이에요 일조량 굿 빌트인 가구와 빌트인 가전으로 일체화된 고급 인테리어…",
     note: null, warn: null,
-    photos: [{"s":"images/p-23.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-23.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-23.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-23.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-23.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":0,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-18.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-18.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":1,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51146053",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51146053 · 전용 78.18㎡(23.6평) · 4/4층 · 쓰리룸 · 욕실 2 · 남서향 · 다가구주택", "사용승인 23-2-22 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 옷장, 인덕션, 싱크대, 신발장", "중개: 지제역최고공인중개사사무소 김선미 · 0316673878", "12-25 직방에서 확인 · 성모병원 차량 8분(2.3km, TMAP 실시간) · 사진 12장"]
-  },
-  {
-    id: "ZB-51156036", name: "용이동 583-2 복층 테라스", addr: "평택시 용이동 583-2", deposit: "3,000", rent: 80,
-    fee: "관리비 20만", area: "전용 100㎡ · 30.2평", floor: "4/4층 복층", drive: 16,
-    rooms: "방 3 · 욕실 1", build: "2015.12", parking: "주차 8대 · 엘리베이터",
-    badge: "12-25 직방 새로 찾음",
-    feat: ["복층 테라스", "주인세대", "풀옵션"],
-    desc: "남향 · 교통.생활편익시설 입지여건 최상 삼성 셔틀라인 근접 중개사고시 2억원 손해보장공제증서 발행 고객이 원하는 방 찾아드립니다 고객감동 실현 최적의 관리시스템.안전한 책임계약진행 최상의 원스톱중개시스템…",
-    note: null, warn: null,
-    photos: [{"s":"images/p-24.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-24.jpg","c":2,"r":3,"cols":4,"rows":4}],
-    naver: null, dabang: null, zigbang: "51156036",
-    extraTitle: "상세 확인 내용",
-    extra: ["직방 매물번호 51156036 · 전용 100㎡(30.2평) · 4/4층 · 쓰리룸 · 욕실 1 · 남향 · 공동주택", "사용승인 20151217 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 옷장, 신발장, 가스레인지, 싱크대", "중개: 코리아공인중개사사무소 최영태 · 0316511119", "12-25 직방에서 확인 · 성모병원 차량 16분(6.8km, TMAP 실시간) · 사진 12장"]
   },
   {
     id: "ZB-51413327", name: "고덕동 2487-2 테라스 신축 (1,000/181)", addr: "평택시 고덕동 2487-2", deposit: "1,000", rent: 181,
@@ -1178,7 +1195,7 @@ const LISTINGS = [
     feat: ["테라스", "주인세대", "신축", "풀옵션"],
     desc: "북향 · 매물의 특징 - 함박산공원 근처 ⁃ 풀옵션 에어컨, 냉장고, 세탁기, 싱크대 등이 옵션입니다! 관리비 90,000원 (정액관리비, 직전 3개월 기준) - 일반(공용)관리비, 공동전기료, 공동수도료…",
     note: "같은 주소(평택시 고덕동 2487-2)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-27.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-27.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-19.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-19.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":1,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51413327",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51413327 · 전용 75.48㎡(22.8평) · 4/4층 · 투룸 · 욕실 2 · 북향 · 단독주택", "사용승인 2026.10.16 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 신발장, 싱크대", "중개: 왕대박공인중개사사무소 강애경 · 0316642300", "12-25 직방에서 확인 · 성모병원 차량 21분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1191,23 +1208,10 @@ const LISTINGS = [
     feat: ["테라스", "주인세대", "신축", "풀옵션"],
     desc: "남서향 · 공간도 넉넉하게! 가격 부담은 합리적으로! 안녕하세요 실거주하기 좋은 주인세대를 소개해 드립니다! 이런 분들께 추천드려요! 방이 여러 개 필요한 분 신혼부부 및 가족이 함께 거주할 집을 찾는 분…",
     note: "같은 주소(평택시 고덕동 2487-2)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-28.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-28.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-29.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-29.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-20.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51427999",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51427999 · 전용 75.48㎡(22.8평) · 4/4층 · 투룸 · 욕실 2 · 남서향 · 다가구주택", "사용승인 20261016 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 전자레인지, 신발장, 싱크대", "중개: 부자되는공인중개사사무소 김상균 · 01083520357", "12-25 직방에서 확인 · 성모병원 차량 21분(8.3km, TMAP 실시간) · 사진 12장"]
-  },
-  {
-    id: "ZB-51534875", name: "고덕동 2269-5 복층 테라스", addr: "평택시 고덕동 2269-5", deposit: "1,000", rent: 170,
-    fee: "관리비 10만", area: "전용 55㎡ · 16.6평", floor: "4/4층 복층", drive: 14,
-    rooms: "방 2 · 욕실 2", build: "2022", parking: "주차 5대 · 엘리베이터",
-    badge: "12-25 직방 새로 찾음",
-    feat: ["복층 테라스", "풀옵션"],
-    desc: "남향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 삼성도보권 구조 : 복층 투룸 화장실2 테라스 층수 : 4층 임대조건: 보증…",
-    note: null, warn: null,
-    photos: [{"s":"images/p-31.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-31.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":0,"r":0,"cols":4,"rows":4}],
-    naver: null, dabang: null, zigbang: "51534875",
-    extraTitle: "상세 확인 내용",
-    extra: ["직방 매물번호 51534875 · 전용 55㎡(16.6평) · 4/4층 · 투룸 · 욕실 2 · 남향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-25 직방에서 확인 · 성모병원 차량 14분(6.4km, TMAP 실시간) · 사진 12장"]
   },
   {
     id: "ZB-51553401", name: "고덕동 1847-5 복층 테라스", addr: "평택시 고덕동 1847-5", deposit: "1,000", rent: 190,
@@ -1217,7 +1221,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "풀옵션"],
     desc: "남향 · 서정리역 인근 넓은 방4,화3, 복층 테라스 풀 옵션 구조 : 방 4 / 화 3 / 복층 / 테라스 방향 : 거실기준 남향 위치 : 평택시 고덕동 교통 : 서정리역 차량 5분 거리 / 고덕 삼성…",
     note: null, warn: null,
-    photos: [{"s":"images/p-32.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-32.jpg","c":2,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-20.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-20.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51553401",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51553401 · 전용 81.03㎡(24.5평) · 4/4층 · 포룸이상 · 욕실 3 · 남향 · 단독주택", "사용승인 20220916 · 주차 6대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 전자레인지, 가스레인지, 싱크대, 신발장, 옷장", "중개: 제네시스공인중개사사무소 윤영주 · 01091446151", "12-25 직방에서 확인 · 성모병원 차량 18분(8.2km, TMAP 실시간) · 사진 12장"]
@@ -1230,7 +1234,7 @@ const LISTINGS = [
     feat: ["테라스", "풀옵션"],
     desc: "남서향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 삼성도보권 구조 : 투룸 화장실1 테라스 층수 : 3층 임대조건: 보증금50…",
     note: null, warn: null,
-    photos: [{"s":"images/p-33.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-33.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-21.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-21.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":2,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51576755",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51576755 · 전용 55㎡(16.6평) · 3/4층 · 투룸 · 욕실 1 · 남서향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-25 직방에서 확인 · 성모병원 차량 15분(5.9km, TMAP 실시간) · 사진 11장"]
@@ -1243,7 +1247,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "준신축", "단기임대 가능"],
     desc: "남향 · 단기임대ㅣ반려동물ㅣ가격조절 교통환경 -평택지제역 차량 5분 , 평택역 차량 10분 -각종 버스노선 및 통근버스 통행로 집결지 인근 입주가능일 -27년 1월 중순 특징 -컨디션 -화이트톤 인테리어…",
     note: "같은 주소(평택시 세교동)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-34.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-34.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-34.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-34.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-34.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-34.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-22.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":3,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51603990",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51603990 · 전용 84.79㎡(25.6평) · 4/4층 · 쓰리룸 · 욕실 2 · 남향 · 단독주택", "사용승인 20241105 · 주차 9대 · 엘리베이터 있음 · 옵션 없음", "중개: 미라클공인중개사사무소 박명준 · 01075225507", "12-25 직방에서 확인 · 성모병원 차량 10분(3.4km, TMAP 실시간) · 사진 6장"]
@@ -1256,7 +1260,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "남향 · 풀옵션이며 냉장고 세탁기 넣어드려요 햇삭가득 들어오는 집입니다 내부가 넓어 기숙사로도 좋아요 주차공간도 넉넉합니다 공원이 단지 옆에 있어요",
     note: "같은 주소(평택시 신장동 389-2)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-36.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-36.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-36.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-37.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-22.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51637642",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51637642 · 전용 75.95㎡(23.0평) · 2/5층 · 쓰리룸 · 욕실 2 · 남향 · 공동주택 다세대", "사용승인 20120416 · 주차 6대 · 엘리베이터 없음 · 옵션 에어컨, 전자레인지, 신발장, 옷장, 싱크대, 세탁기, 냉장고", "중개: 랜드공인중개사사무소 박홍순 · 0316636678", "12-25 직방에서 확인 · 성모병원 차량 24분(10.6km, TMAP 실시간) · 사진 12장"]
@@ -1269,7 +1273,7 @@ const LISTINGS = [
     feat: ["복층", "주인세대", "풀옵션"],
     desc: "서향 · 매물의 특징 - 함박산공원 근처 ⁃ 근처에 공용주차장이 있습니다. ⁃ 풀옵션 에어컨, 냉장고, 세탁기, 싱크대 등이 옵션입니다! 관리비 90,000원 (정액관리비, 직전 3개월 기준) - 일반(공…",
     note: "같은 주소(평택시 고덕동 2596-1)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-38.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":2,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-22.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-22.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51656261",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51656261 · 전용 62.7㎡(19.0평) · 4/4층 · 쓰리룸 · 욕실 3 · 서향 · 단독주택", "사용승인 2023.3.16 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 신발장, 싱크대, 옷장", "중개: 왕대박공인중개사사무소 강애경 · 0316642300", "12-25 직방에서 확인 · 성모병원 차량 18분(6.6km, TMAP 실시간) · 사진 12장"]
@@ -1282,7 +1286,7 @@ const LISTINGS = [
     feat: ["테라스", "풀옵션"],
     desc: "남동향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 삼성도보권 구조 : 투룸 화장실1 층수 : 3층 임대조건: 보증금500/ 월…",
     note: null, warn: ["전입신고 불가"],
-    photos: [{"s":"images/p-38.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-38.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-39.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-39.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-39.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-39.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-23.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-23.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51665883",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51665883 · 전용 55㎡(16.6평) · 3/4층 · 투룸 · 욕실 1 · 남동향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-25 직방에서 확인 · 성모병원 차량 16분(6.1km, TMAP 실시간) · 사진 9장"]
@@ -1295,7 +1299,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "풀옵션"],
     desc: "남동향 · 투룸+복층. 욕실1. 풀옵션 5.6기 가까워요! 거실 양면을 시원하게 감싸는 넓은 창으로 햇살이 가득! 복층도 넓고 테라스공간도 좋아요!",
     note: null, warn: null,
-    photos: [{"s":"images/p-39.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-39.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-40.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-24.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51681942",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51681942 · 전용 57.33㎡(17.3평) · 4/4층 · 쓰리룸 · 욕실 2 · 남동향 · 단독주택", "사용승인 20190702 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 옷장, 신발장, 싱크대", "중개: 고덕광장공인중개사사무소 양동기 · 0316644959", "12-25 직방에서 확인 · 성모병원 차량 14분(6.3km, TMAP 실시간) · 사진 12장"]
@@ -1308,7 +1312,7 @@ const LISTINGS = [
     feat: ["테라스", "준신축", "풀옵션"],
     desc: "남향 · 입주가능일 계약 후 7일 이내 입주가능 위치,교통 지제역 차량 5분 다양한 버스노선,통근버스 인테리어/특징 방2 화2 신축이라 깨끗하고 쾌적해요! 인테리어가 정말 깔끔해요! 건물 내에 고화질 CC…",
     note: null, warn: null,
-    photos: [{"s":"images/p-43.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-43.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-44.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-44.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-24.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-24.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":2,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51715443",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51715443 · 전용 103.8㎡(31.4평) · 5/5층 · 투룸 · 욕실 2 · 남향 · 업무시설(오피스텔)", "사용승인 20240130 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 가스레인지, 인덕션, 전자레인지, 신발장, 싱크대", "중개: 미라클공인중개사사무소 박명준 · 01075225507", "12-25 직방에서 확인 · 성모병원 차량 7분(2.4km, TMAP 실시간) · 사진 12장"]
@@ -1321,7 +1325,7 @@ const LISTINGS = [
     feat: ["복층 테라스"],
     desc: "동향 · ━━━━━━━━ <매물정보> ━━━━━━━━ 보증금/월세: 1000만원 / 190만원(관리비 포함) 룸수: 4룸 화장실수: 3개 입주: 즉시 입주가능 ━━━━━━━ <매물 포인트>━━━━━━━━…",
     note: "같은 주소(평택시 고덕동 1795-5)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-45.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-45.jpg","c":3,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-25.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-25.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":2,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51727886",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51727886 · 전용 78.66㎡(23.8평) · 4/4층 · 포룸이상 · 욕실 2 · 동향 · 단독주택", "사용승인 20240718 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기", "중개: 지금공인중개사사무소 조영걸 · 01027230060", "12-25 직방에서 확인 · 성모병원 차량 19분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1334,7 +1338,7 @@ const LISTINGS = [
     feat: ["복층", "풀옵션"],
     desc: "남서향 · 티비 세탁기 냉장고 에어컨 전자렌지 엘레베이터있음 풀옵션 주인복층 방3화3 10월 30일 퇴실",
     note: null, warn: null,
-    photos: [{"s":"images/p-46.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-26.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51734730",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51734730 · 전용 99㎡(29.9평) · 4/4층 · 쓰리룸 · 욕실 3 · 남서향 · 다가구", "사용승인 20190418 · 주차 10대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 전자레인지", "중개: 파워공인중개사사무소 신선영 · 0316919990", "12-25 직방에서 확인 · 성모병원 차량 12분(4.7km, TMAP 실시간) · 사진 12장"]
@@ -1347,7 +1351,7 @@ const LISTINGS = [
     feat: ["복층", "풀옵션"],
     desc: "남서향 · 티비, 세탁기, 냉장고, 에어컨, 전자렌지 엘레베이터있음 복층 냉난방안됨 공실 방3화2 굿굿",
     note: null, warn: null,
-    photos: [{"s":"images/p-46.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-46.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-26.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-26.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":2,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51738687",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51738687 · 전용 100.02㎡(30.3평) · 4/4층 · 포룸이상 · 욕실 2 · 남서향 · 상가주택", "사용승인 20190909 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 전자레인지, 싱크대, 가스레인지", "중개: 파워공인중개사사무소 신선영 · 0316919990", "12-25 직방에서 확인 · 성모병원 차량 14분(6.9km, TMAP 실시간) · 사진 11장"]
@@ -1360,7 +1364,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "준신축", "풀옵션", "단기임대 가능"],
     desc: "남서향 · 방 찾기 힘드시죠? 통화 한번으로 쉽고 빠르게 원하시는 매물 찾으실 수 있습니다!! 원하시는 조건만 말씀해주세요!! 실제매물, 실제 사진임을 약속 합니다 매물정보 구조 : 복층까지 방4 / 화장실…",
     note: "같은 주소(평택시 고덕동 1795-5)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-47.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-27.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":2,"r":4,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51748360",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51748360 · 전용 78.66㎡(23.8평) · 4/4층 · 포룸이상 · 욕실 3 · 남서향 · 단독주택", "사용승인 2024.7.18 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장", "중개: 지금공인중개사사무소 조영걸 · 01027230060", "12-25 직방에서 확인 · 성모병원 차량 19분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1373,7 +1377,7 @@ const LISTINGS = [
     feat: ["복층", "다락", "풀옵션"],
     desc: "북서향 · 마음에 드는 방, 발품 많이 파셨죠? 조건만 툭 던져주세요! 고덕동 동네 꽉 잡고 있어서 원하시는 입주일과 예산에 맞는 집 바로 추려드립니다 직접 방문해서 찍은 100% 실제 사진·실매물입니다.…",
     note: "같은 주소(평택시 고덕동 2484-1)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-47.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-47.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-27.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-27.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":2,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51750403",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51750403 · 전용 56.02㎡(16.9평) · 4/4층 · 투룸 · 욕실 3 · 북서향 · 단독주택", "사용승인 2023-07-17 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 인덕션, 싱크대, 세탁기", "중개: 지금공인중개사사무소 조영걸 · 01027230060", "12-25 직방에서 확인 · 성모병원 차량 22분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1386,7 +1390,7 @@ const LISTINGS = [
     feat: ["복층 테라스"],
     desc: "남서향 · 위치 : 함박산공원근처 입주 : 1/30일 이후 입주가능 구조 : 방 3개/ 화장실 3개/ 복층/ 테라스 옵션 : 냉장고/세탁기/티비/인덕션/전자레인지/에어컨/중문 등 주차 : 주차 가능 특장점…",
     note: "같은 주소(평택시 고덕동 2596-1)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-48.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-48.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-28.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-28.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":3,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51755732",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51755732 · 전용 62.7㎡(19.0평) · 4/4층 · 쓰리룸 · 욕실 3 · 남서향 · 다가구주택", "사용승인 2023.03.16 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기", "중개: 고덕금손부동산공인중개사사무소 오다혜 · 0316632260", "12-25 직방에서 확인 · 성모병원 차량 18분(6.9km, TMAP 실시간) · 사진 12장"]
@@ -1399,23 +1403,10 @@ const LISTINGS = [
     feat: ["복층 테라스", "신축"],
     desc: "북서향 · 위치 : 함박산공원 근처 입주 : 즉시입주 구조 : 방 2개/ 화장실 2개/ 복층/ 테라스 주차 : 주차 가능 특장점 -세탁실 분리 GOOD -각방에어컨 GOOD -넓은테라스 GOOD -함박산공원…",
     note: "같은 주소(평택시 고덕동 2487-2)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-49.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-49.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-29.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":2,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51756243",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51756243 · 전용 75.48㎡(22.8평) · 4/4층 · 투룸 · 욕실 2 · 북서향 · 다가구주택", "사용승인 2026.10.16 · 주차 5대 · 엘리베이터 있음 · 옵션 없음", "중개: 고덕금손부동산공인중개사사무소 오다혜 · 0316632260", "12-25 직방에서 확인 · 성모병원 차량 22분(8.3km, TMAP 실시간) · 사진 12장"]
-  },
-  {
-    id: "ZB-51778780", name: "동삭동 복층 테라스", addr: "평택시 동삭동", deposit: "1,000", rent: 161,
-    fee: "관리비 9만", area: "전용 112.4㎡ · 34.0평", floor: "4/4층 복층", drive: 12,
-    rooms: "방 3 · 욕실 2", build: "2018.03", parking: "주차 8대 · 엘리베이터", moveIn: "입주 2027-02-03",
-    badge: "12-25 직방 새로 찾음",
-    feat: ["복층 테라스", "주인세대", "풀옵션"],
-    desc: "남서향 · 유형: 복층형 쓰리룸 -구 조 -단 층: 방2, 거실, 주방, 욕실, 베란다, 단독테라스 -복 층: 넓은방, 단독테라스 입주: 1월31일이후 입주가능 주차: 넓은 주차 (가구당 1대 기준 건축,…",
-    note: null, warn: null,
-    photos: [{"s":"images/p-50.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-50.jpg","c":3,"r":3,"cols":4,"rows":4}],
-    naver: null, dabang: null, zigbang: "51778780",
-    extraTitle: "상세 확인 내용",
-    extra: ["직방 매물번호 51778780 · 전용 112.4㎡(34.0평) · 4/4층 · 쓰리룸 · 욕실 2 · 남서향 · 단독주택", "사용승인 20180320 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장, 옷장", "중개: 홍익공인중개사사무소 김찬주 · 01031081723", "12-25 직방에서 확인 · 성모병원 차량 12분(3.6km, TMAP 실시간) · 사진 12장"]
   },
   {
     id: "ZB-51781713", name: "고덕면 동고리 238-1 복층 테라스", addr: "평택시 고덕면 동고리 238-1", deposit: "500", rent: 110,
@@ -1425,7 +1416,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "풀옵션"],
     desc: "남향 · 마음에 드는 방, 발품 많이 파셨죠? 조건만 툭 던져주세요! 고덕동 동네 꽉 잡고 있어서 원하시는 입주일과 예산에 맞는 집 바로 추려드립니다 직접 방문해서 찍은 100% 실제 사진·실매물입니다.…",
     note: null, warn: null,
-    photos: [{"s":"images/p-51.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-29.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-29.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":1,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51781713",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51781713 · 전용 57.24㎡(17.3평) · 4/4층 · 투룸 · 욕실 2 · 남향 · 단독주택", "사용승인 2023.07.10 · 주차 13대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 싱크대, 신발장", "중개: 지금공인중개사사무소 조영걸 · 01027230060", "12-25 직방에서 확인 · 성모병원 차량 9분(6.4km, TMAP 실시간) · 사진 12장"]
@@ -1438,7 +1429,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "신축", "풀옵션"],
     desc: "북향 · 마음에 드는 방, 발품 많이 파셨죠? 조건만 툭 던져주세요! 고덕동 동네 꽉 잡고 있어서 원하시는 입주일과 예산에 맞는 집 바로 추려드립니다 직접 방문해서 찍은 100% 실제 사진·실매물입니다.…",
     note: "같은 주소(평택시 고덕동 2487-2)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-51.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-51.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-30.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-30.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51781724",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51781724 · 전용 75.48㎡(22.8평) · 4/4층 · 투룸 · 욕실 2 · 북향 · 단독주택", "사용승인 2026년 10월 16일 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 세탁기, 인덕션, 싱크대, 신발장, 냉장고", "중개: 지금공인중개사사무소 조영걸 · 01027230060", "12-25 직방에서 확인 · 성모병원 차량 22분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1451,7 +1442,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "풀옵션"],
     desc: "남동향 · 특징 평택대 후문 인근 복층구조 방 입니다. 엘베, 베란다, 테라스 있고 컨디션 좋습니다. 옵션/보안 TV, 에어컨, 냉장고, 세탁기, 신발장, 옷장, 전자도어락, 가스렌지, 붙박이장, 수납장 .…",
     note: null, warn: null,
-    photos: [{"s":"images/p-52.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-52.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-31.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":4,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51785917",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51785917 · 전용 55㎡(16.6평) · 4/4층 · 투룸 · 욕실 2 · 남동향 · 단독주택", "사용승인 2015.07.03 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장, 옷장, 책장", "중개: 현대부동산공인중개사사무소 김세환 · 0316567771", "12-25 직방에서 확인 · 성모병원 차량 19분(7.1km, TMAP 실시간) · 사진 12장"]
@@ -1464,7 +1455,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "동향 · 비전동 한적하고 조용한 곳에 위치하고 있습니다 채광이 좋으며 화이트톤으로 환하고 밝은 느낌의 매물입니다 엘베있으며 주차 가능합니다 세입자 거주중으로 12월16일이후 입주 가능합니다 (방 보실수 있…",
     note: null, warn: null,
-    photos: [{"s":"images/p-53.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-53.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-54.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-54.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-31.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-31.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":0,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51800438",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51800438 · 전용 60.01㎡(18.2평) · 2/4층 · 투룸 · 욕실 1 · 동향 · 다가구주택", "사용승인 2018.4.6 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 신발장, 싱크대, 옷장", "중개: 황금빛공인중개사사무소 박윤희 · 0316518924", "12-25 직방에서 확인 · 성모병원 차량 7분(2.7km, TMAP 실시간) · 사진 12장"]
@@ -1477,7 +1468,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "북향 · NO.1 이화 초 인근 거실 넓고 옵션 좋은 깔끔한 투룸 허위매물 NO !!! 직접 확인한 실매물 100% !!! -소사벌에 위치한 조용한 환경의 깔끔한 투룸 - 냉장고,에어컨, 세탁기, 가스레인…",
     note: null, warn: null,
-    photos: [{"s":"images/p-55.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-55.jpg","c":3,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-32.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":2,"r":4,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51813427",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51813427 · 전용 55㎡(16.6평) · 2/4층 · 투룸 · 욕실 1 · 북향 · 다가구 주택", "사용승인 2015.12.18 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대", "중개: 황금빛공인중개사사무소 박윤희 · 0316518924", "12-25 직방에서 확인 · 성모병원 차량 11분(4.3km, TMAP 실시간) · 사진 12장"]
@@ -1490,23 +1481,10 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "즉시 입주", "풀옵션"],
     desc: "남동향 · 처음부터 끝까지 친절하게, 내 집 구하는 마음으로 꼼꼼하게 도와드릴게요 ── 부자되는 부동산 ── 젊은 감각과 빠른 피드백 꼼꼼하게 비교하고 딱 맞는 매물 추천 어려운 부동산도 쉽고 편하게 상담…",
     note: null, warn: null,
-    photos: [{"s":"images/p-56.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-32.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-32.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":3,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51813642",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51813642 · 전용 73.31㎡(22.2평) · 4/4층 · 쓰리룸 · 욕실 2 · 남동향 · 단독주택", "사용승인 20220210 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 인덕션, 전자레인지, 싱크대, 신발장", "중개: 부자되는공인중개사사무소 김상균 · 01083520357", "12-25 직방에서 확인 · 성모병원 차량 14분(6.9km, TMAP 실시간) · 사진 12장"]
-  },
-  {
-    id: "ZB-51814334", name: "합정동 737-32", addr: "평택시 합정동 737-32", deposit: "500", rent: 71,
-    fee: "관리비 9만", area: "전용 56.2㎡ · 17.0평", floor: "5/5층", drive: 11,
-    rooms: "방 2 · 욕실 1", build: "2013.11", parking: "주차 16대 · 엘리베이터",
-    badge: "12-25 직방 새로 찾음",
-    feat: ["풀옵션"],
-    desc: "북향 · 큰 거실+ 방2개+ 주방+ 화장실+ 베란다 풀옵션, 넓은 붙박이장 완비 !! 1층의 넓은 주차장 제공, 편리한 엘리베이터, CCTV 설치 !!, 이중보안 잠금장치 !! 생활편의시설 다양합니다...…",
-    note: null, warn: null,
-    photos: [{"s":"images/p-56.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-56.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":3,"r":0,"cols":4,"rows":4}],
-    naver: null, dabang: null, zigbang: "51814334",
-    extraTitle: "상세 확인 내용",
-    extra: ["직방 매물번호 51814334 · 전용 56.2㎡(17.0평) · 5/5층 · 투룸 · 욕실 1 · 북향 · 다세대주택", "사용승인 2013-11-15 · 주차 16대 · 엘리베이터 있음 · 옵션 싱크대, 신발장, 세탁기, 냉장고, 에어컨", "중개: 평택이룸공인중개사사무소 오미화 · 0316527830", "12-25 직방에서 확인 · 성모병원 차량 11분(3.0km, TMAP 실시간) · 사진 10장"]
   },
   {
     id: "ZB-51814724", name: "죽백동 745-2 테라스", addr: "평택시 죽백동 745-2", deposit: "2,000", rent: 141,
@@ -1516,7 +1494,7 @@ const LISTINGS = [
     feat: ["테라스", "주인세대"],
     desc: "남서향 · NO.1 가내 초 인근 거실 넓고 옵션 좋은 깔끔한 주인세대 허위매물 NO !!! 직접 확인한 실매물 100% !!! -태양열,.태야광 사용으로 전기세 감면 최고 - 각방 에어컨, 가스레인지,붙박…",
     note: null, warn: null,
-    photos: [{"s":"images/p-57.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-57.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-33.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-33.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51814724",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51814724 · 전용 118.32㎡(35.8평) · 3/3층 · 쓰리룸 · 욕실 3 · 남서향 · 다가구주택", "사용승인 2017.6.13 · 주차 4대 · 엘리베이터 없음 · 옵션 에어컨, 옷장, 신발장, 싱크대", "중개: 황금빛공인중개사사무소 박윤희 · 0316518924", "12-25 직방에서 확인 · 성모병원 차량 14분(5.7km, TMAP 실시간) · 사진 12장"]
@@ -1529,7 +1507,7 @@ const LISTINGS = [
     feat: ["복층"],
     desc: "북동향 · 교통.생활편익시설 입지여건 최상 삼성 셔틀라인 근접 고객이 원하는 방 찾아드립니다 고객김동 실현 최적의 관리시스템.안전한 책임계약진행 최상의 원스톱중개시스템 적용.고객만족실현 고객의 조건에 부합하…",
     note: null, warn: null,
-    photos: [{"s":"images/p-59.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-59.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-59.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-59.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":1,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-34.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51823266",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51823266 · 전용 70㎡(21.2평) · 4/4층 · 투룸 · 욕실 1 · 북동향 · 단독주택", "사용승인 20141029 · 주차 17대 · 엘리베이터 있음 · 옵션 없음", "중개: 코리아공인중개사사무소 최영태 · 0316511119", "12-25 직방에서 확인 · 성모병원 차량 9분(2.8km, TMAP 실시간) · 사진 12장"]
@@ -1542,7 +1520,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "남서향 · 교통.생활편익시설 입지여건 최상 삼성 셔틀라인 근접 최적의 관리시스템.안전한 책임계약진행 최상의 원스톱중개시스템 적용.고객만족실현 고객의 조건에 부합하는 최적의 물건 엄선추천시행 사전예약 하시면…",
     note: null, warn: null,
-    photos: [{"s":"images/p-60.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-60.jpg","c":3,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-34.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-34.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":1,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51823295",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51823295 · 전용 60㎡(18.1평) · 2/4층 · 투룸 · 욕실 1 · 남서향 · 단독주택", "사용승인 2013.06.27 · 주차 12대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 전자레인지, 옷장, 신발장, 싱크대", "중개: 코리아공인중개사사무소 최영태 · 0316511119", "12-25 직방에서 확인 · 성모병원 차량 12분(4.0km, TMAP 실시간) · 사진 10장"]
@@ -1555,7 +1533,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "주인세대", "풀옵션"],
     desc: "남향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 신동아 파밀리에 아파트 인근 구조 : 주인세대 쓰리룸 복층 화장실2 테라스…",
     note: null, warn: null,
-    photos: [{"s":"images/p-61.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-61.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-61.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-61.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-61.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-61.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-35.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-35.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51830403",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51830403 · 전용 60㎡(18.1평) · 4/4층 · 쓰리룸 · 욕실 2 · 남향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-25 직방에서 확인 · 성모병원 차량 14분(7.0km, TMAP 실시간) · 사진 12장"]
@@ -1568,7 +1546,7 @@ const LISTINGS = [
     feat: ["풀옵션"],
     desc: "남향 · 100% 실매물,매일 직접촬영 위치 이 방의 위치는 롯데마트 인근에 있어요 방 특징 거실, 방2개, 화장실, 베란다구조입니다. 방에 붙박이장이 있어 수납공간이 많습니다. 버스정류장과 가까워 교통편…",
     note: null, warn: null,
-    photos: [{"s":"images/p-62.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-36.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":1,"r":2,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51833018",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51833018 · 전용 56.84㎡(17.2평) · 3/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 2014-06-12 · 주차 13대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장", "중개: 안심공인중개사사무소 정상열 · 01024412519", "12-25 직방에서 확인 · 성모병원 차량 14분(3.5km, TMAP 실시간) · 사진 11장"]
@@ -1581,7 +1559,7 @@ const LISTINGS = [
     feat: ["복층", "주인세대", "풀옵션"],
     desc: "남서향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 함박산공원 인근 구조 : 주인세대 쓰리룸 화장실3 풀냉난방가능 층수 : 4층…",
     note: "같은 주소(평택시 고덕동 2484-1)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-62.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-62.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-36.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-36.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51833570",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51833570 · 전용 80㎡(24.2평) · 4/4층 · 쓰리룸 · 욕실 3 · 남서향 · 단독주택", "사용승인 2020 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-25 직방에서 확인 · 성모병원 차량 22분(8.3km, TMAP 실시간) · 사진 12장"]
@@ -1594,7 +1572,7 @@ const LISTINGS = [
     feat: ["복층 테라스", "단기임대 가능"],
     desc: "북동향 · 단기임대ㅣ반려동물ㅣ가격조절 교통환경 -평택지제역 차량 5분 , 평택역 차량 10분 -각종 버스노선 및 통근버스 통행로 집결지 인근 입주가능일 -즉시 입주가능 특징 -컨디션 -화이트톤 인테리어 너무…",
     note: "같은 주소(평택시 세교동)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
-    photos: [{"s":"images/p-63.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-63.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-37.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":3,"r":3,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51835714",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51835714 · 전용 64.95㎡(19.6평) · 4/4층 · 투룸 · 욕실 1 · 북동향 · 단독주택", "사용승인 20241105 · 주차 14대 · 엘리베이터 있음 · 옵션 없음", "중개: 미라클공인중개사사무소 박명준 · 01075225507", "12-25 직방에서 확인 · 성모병원 차량 10분(3.0km, TMAP 실시간) · 사진 12장"]
@@ -1607,7 +1585,7 @@ const LISTINGS = [
     feat: ["테라스", "풀옵션"],
     desc: "북향 · 전입가능 방 3 화 2 주차편한동네 ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ",
     note: null, warn: null,
-    photos: [{"s":"images/p-64.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-64.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-37.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-37.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":0,"r":1,"cols":5,"rows":5}],
     naver: null, dabang: null, zigbang: "51836097",
     extraTitle: "상세 확인 내용",
     extra: ["직방 매물번호 51836097 · 전용 83.46㎡(25.2평) · 3/4층 · 쓰리룸 · 욕실 2 · 북향 · 도시형생활주택", "사용승인 20170123 · 주차 34대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 전자레인지, 싱크대, 신발장, 옷장, 침대, 책장, 책상", "중개: 골든키공인중개사사무소 이선영 · 01057591802", "12-25 직방에서 확인 · 성모병원 차량 22분(10.3km, TMAP 실시간) · 사진 12장"]
@@ -1620,7 +1598,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급", "대단지"],
     desc: "평택센트럴자이3단지 24층 남동향 59.51㎡(18평). 투인원 에어컨, 2월 중순 입주 협의. 전면동·상가·버스 이용이 편해요.",
     note: null, warn: null,
-    photos: [{"s":"images/p-66.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-38.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":3,"r":2,"cols":5,"rows":5}],
     naver: "2669466749", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669466749 · 전용 59.51㎡(18평) · 공급 80.39㎡ · 24/29층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.01.25 · 2,324세대 · 주차 2,815대(1.21/세대) · 계단식 · 지역난방(열병합) · GS건설", "관리비 월평균 18만 7,277원(고지 22만 3,876원) · 중개보수 최대 55만원", "입주 2027년 2월 중순 협의", "중개: 자이3단지금빛공인중개사사무소 김양주 · 031-692-9500 / 010-2300-9188", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(7.4km, TMAP) · 사진 8장"]
@@ -1633,7 +1611,7 @@ const LISTINGS = [
     feat: ["아파트", "리모델링"],
     desc: "비전동 동아동백 17층 남향 58.3㎡(17.6평). 대출 없는 리모델링 집, 덕동초 바로 앞. 2월 하순 입주 협의.",
     note: null, warn: null,
-    photos: [{"s":"images/p-66.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-66.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-38.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":0,"r":4,"cols":5,"rows":5}],
     naver: "2669465302", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669465302 · 전용 58.3㎡(17.6평) · 공급 78.7㎡ · 고층/17층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1994.11.11 (33년차) · 213세대 · 계단식 · 개별난방(도시가스) · 동아건설 · 주차 0대(표기)", "관리비 월평균 16만 148원 · 중개보수 최대 45만원", "입주 2027년 2월 하순 협의", "중개: 금호랜드공인중개사사무소 황나은 · 031-652-5989 / 010-3217-3318", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(4.1km, TMAP) · 사진 7장"]
@@ -1646,7 +1624,7 @@ const LISTINGS = [
     feat: ["아파트", "올수리", "풀옵션"],
     desc: "은행아파트 2층 남향 59.41㎡(18평). 샷시 포함 올수리, 벽걸이·스탠드 에어컨 2대, 쇼파·TV·냉장고·세탁기 등 풀옵션.",
     note: null, warn: null,
-    photos: [{"s":"images/p-66.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-38.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-38.jpg","c":4,"r":4,"cols":5,"rows":5}],
     naver: "2667649702", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2667649702 · 전용 59.41㎡(18평) · 공급 73.32㎡ · 2/5층 · 방 3 · 욕실 1 · 남향 · 단층", "사용승인 1991.06.29 (36년차) · 300세대 · 계단식 · 개별난방(도시가스) · 주차 0대(표기)", "관리비 월평균 7만 7,723원(고지 7만원) · 중개보수 최대 30만원", "입주 2027년 2월 27일 협의", "중개: 호박공인중개사사무소 권오숙 · 031-655-4985 / 010-4629-2777", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(3.6km, TMAP) · 사진 4장"]
@@ -1659,7 +1637,7 @@ const LISTINGS = [
     feat: ["아파트", "분리형"],
     desc: "비전동 한미아파트 저층 남향 79.8㎡(24.1평) 분리형 쓰리룸. 엘리베이터 있고 주차 가능, 버스정류장 인접.",
     note: "관리비는 매물에 표기돼 있지 않아요.", warn: null,
-    photos: [{"s":"images/p-67.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-39.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":4,"r":1,"cols":5,"rows":5}],
     naver: "2666597408", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2666597408 · 전용 79.8㎡(24.1평) · 공급 111.85㎡ · 저층/9층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 1993.03.23 (34년차) · 56세대 · 주차 44대(0.78/세대) · 복도식 · 개별난방(도시가스) · 대옥주택", "관리비 정보는 상세에 표기돼 있지 않음 · 중개보수 최대 48만원", "입주 2027년 4월 15일 협의", "중개: 한백부동산공인중개사사무소 장선희 · 031-657-5401 / 010-8335-5401", "12-26 네이버 부동산에서 확인 · 성모병원 차량 11분(4.1km, TMAP) · 사진 10장(원본 18장 중)"]
@@ -1672,7 +1650,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급", "대단지"],
     desc: "평택지제역동문굿모닝힐맘시티1단지 저층 남동향 59.71㎡(18.1평). 무융자, 탁 트인 전망, 3월 입주 협의.",
     note: null, warn: null,
-    photos: [{"s":"images/p-67.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-67.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-39.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":4,"r":3,"cols":5,"rows":5}],
     naver: "2666980010", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2666980010 · 전용 59.71㎡(18.1평) · 공급 82.34㎡ · 저층/24층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.08.27 (8년차) · 852세대 · 주차 938대(1.1/세대) · 계단식 · 지역난방(열병합) · 동문건설", "관리비 월평균 22만 657원(고지 15만원) · 중개보수 최대 63만원", "입주 2027년 3월 19일 협의", "중개: 동문탑공인중개사사무소 정연희 · 031-664-2455 / 010-2287-1572", "12-26 네이버 부동산에서 확인 · 성모병원 차량 10분(5.9km, TMAP) · 사진 10장(원본 13장 중)"]
@@ -1685,7 +1663,7 @@ const LISTINGS = [
     feat: ["아파트", "신축", "초품아"],
     desc: "고덕국제신도시 제일풍경채센텀3차 17층 남향 84.92㎡(25.7평). 시스템에어컨 풀, 초품아 단지, 2월 1일 협의 입주.",
     note: null, warn: null,
-    photos: [{"s":"images/p-68.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-39.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":1,"r":4,"cols":5,"rows":5}],
     naver: "2670311232", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2670311232 · 전용 84.92㎡(25.7평) · 공급 112.64㎡ · 17/27층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2023.02.21 (4년차) · 820세대 · 주차 1,071대(1.3/세대) · 계단식 · 지역난방(열병합) · 제일건설", "관리비 월평균 31만 8,975원(고지 28만원) · 중개보수 최대 93만원", "입주 2027년 2월 1일 협의", "중개: 고덕탑공인중개사사무소 인지은 · 031-667-9007 / 010-3576-7120", "12-26 네이버 부동산에서 확인 · 성모병원 차량 15분(7.5km, TMAP) · 사진 2장"]
@@ -1698,7 +1676,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급", "반전세"],
     desc: "고덕 신안인스빌시그니처 2층 남동향 84.03㎡(25.4평) 반전세. 조건 조율 가능, 즉시 입주 협의.",
     note: "목록에는 1억 7,900/94 ~ 2억 9,000/58 범위로 올라와 있고, 상세 기준 1억 9,900/70이에요.", warn: null,
-    photos: [{"s":"images/p-68.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-39.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-39.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":0,"r":0,"cols":5,"rows":5}],
     naver: "2670050342", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2670050342 · 전용 84.03㎡(25.4평) · 공급 108.33㎡ · 2/23층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2020.04.27 (7년차) · 613세대 · 주차 787대(1.28/세대) · 계단식 · 지역난방(열병합) · (주)신안", "관리비 월평균 30만 5,259원(고지 20만원) · 중개보수 최대 80만원", "입주 즉시 입주 협의", "중개: 9시고덕파라곤공인중개사사무소 이윤나 · 031-665-6567 / 010-8920-2848", "12-26 네이버 부동산에서 확인 · 성모병원 차량 20분(7.9km, TMAP) · 사진 4장"]
@@ -1711,7 +1689,7 @@ const LISTINGS = [
     feat: ["아파트", "반전세", "즉시 입주"],
     desc: "호반써밋고덕신도시 823동 중층 남동향 84.96㎡(25.7평) 반전세. 방 4개, 냉장고·세탁기·침대 풀옵션. 법인 가능·전입 불가 표기.",
     note: "목록에는 2,000/200 ~ 1억 5,000/50 범위로 올라와 있고, 상세 기준 1억 5,000/50이에요. 소개글에 ‘법인가 전입x’로 적혀 있어요.", warn: ["전입신고 불가"],
-    photos: [{"s":"images/p-68.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-68.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-40.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":0,"r":2,"cols":5,"rows":5}],
     naver: "2670247992", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2670247992 · 전용 84.96㎡(25.7평) · 공급 110.67㎡ · 중층/18층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2021.10.19 (6년차) · 658세대 · 주차 925대(1.4/세대) · 계단식 · 지역난방(열병합) · (주)호반산업", "관리비 월평균 29만 2,706원(정액 17만원) · 중개보수 최대 60만원", "입주 즉시 입주 협의", "중개: 고덕힐스테이트공인중개사사무소 박형근 · 031-665-5550 / 010-2242-6655", "12-26 네이버 부동산에서 확인 · 성모병원 차량 17분(6.6km, TMAP) · 사진 10장(원본 12장 중)"]
@@ -1724,7 +1702,7 @@ const LISTINGS = [
     feat: ["아파트", "반전세", "즉시 입주"],
     desc: "고덕국제신도시파라곤 104동 저층 남동향 71.37㎡(21.6평) 반전세. 시스템에어컨 4대, 보증금·월세 조정 가능.",
     note: null, warn: ["융자금 시세대비 30% 이상"],
-    photos: [{"s":"images/p-69.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":1,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-40.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":2,"r":3,"cols":5,"rows":5}],
     naver: "2669419384", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669419384 · 전용 71.37㎡(21.6평) · 공급 92.36㎡ · 저층/25층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2019.06.14 (8년차) · 752세대 · 주차 1,106대(1.47/세대) · 계단식 · 지역난방(열병합) · 동양건설산업·라인산업", "관리비 월평균 24만 9,551원(고지 20만원) · 중개보수 최대 90만원", "입주 즉시 입주 협의", "중개: 풍경채단지내공인중개사사무소 박영철 · 031-647-6830 / 010-2897-2357", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.1km, TMAP) · 사진 7장"]
@@ -1737,7 +1715,7 @@ const LISTINGS = [
     feat: ["아파트", "대형평수", "즉시 입주"],
     desc: "신안인스빌시그니처 2층 남동향 96.9㎡(29.3평). 고덕 안에서 드문 대형 평수, 시스템에어컨 3대.",
     note: null, warn: null,
-    photos: [{"s":"images/p-69.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-69.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-40.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-40.jpg","c":3,"r":4,"cols":5,"rows":5}],
     naver: "2667607507", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2667607507 · 전용 96.9㎡(29.3평) · 공급 122.48㎡ · 2/23층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2020.04.27 (7년차) · 613세대 · 주차 787대(1.28/세대) · 계단식 · 지역난방(열병합) · (주)신안", "관리비 월평균 35만 1,984원(고지 25만원) · 중개보수 최대 87만원", "입주 즉시 입주 협의", "중개: 9시고덕파라곤공인중개사사무소 이윤나 · 031-665-6567 / 010-8920-2848", "12-26 네이버 부동산에서 확인 · 성모병원 차량 20분(7.9km, TMAP) · 사진 6장"]
@@ -1750,7 +1728,7 @@ const LISTINGS = [
     feat: ["아파트", "인테리어"],
     desc: "서정동 세경아파트 4층 남향 54.63㎡(16.5평). 샷시 포함 풀인테리어, 투인원 에어컨·세탁기·침대 옵션. 2월 20일 협의 입주.",
     note: null, warn: null,
-    photos: [{"s":"images/p-70.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":1,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-40.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":4,"r":0,"cols":5,"rows":5}],
     naver: "2669690764", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669690764 · 전용 54.63㎡(16.5평) · 공급 62.64㎡ · 4/5층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1987.07.13 (40년차) · 420세대 · 계단식 · 개별난방(도시가스) · 세경건설 · 주차 0대(표기)", "관리비 월평균 8만 4,374원(고지 10만원) · 중개보수 최대 30만원", "입주 2027년 2월 20일 협의", "중개: 고덕현공인중개사무소 김현정 · 031-662-7772 / 010-6707-1989", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.8km, TMAP) · 사진 6장"]
@@ -1763,7 +1741,7 @@ const LISTINGS = [
     feat: ["아파트", "리모델링", "즉시 입주"],
     desc: "서정동 세경아파트 저층 남향 54.63㎡(16.5평). 즉시 입주, 입주청소 완료, 리모델링된 방 2개.",
     note: null, warn: null,
-    photos: [{"s":"images/p-70.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":0,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-41.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":2,"r":1,"cols":5,"rows":5}],
     naver: "2670163708", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2670163708 · 전용 54.63㎡(16.5평) · 공급 62.64㎡ · 저층/5층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1987.07.13 (40년차) · 420세대 · 주차 134대 · 계단식 · 개별난방(도시가스) · 세경건설", "관리비 월평균 8만 4,374원(고지 9만 139원) · 중개보수 최대 30만원", "입주 즉시 입주", "중개: 두리공인중개사사무소 인혜진 · 010-9885-1253", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(7.8km, TMAP) · 사진 3장"]
@@ -1776,7 +1754,7 @@ const LISTINGS = [
     feat: ["아파트", "반전세", "LH 가능"],
     desc: "지산동 건영아파트 7층 남향 53.58㎡(16.2평) 반전세. 부분수리, LH 가능, 3월 입주 협의.",
     note: null, warn: null,
-    photos: [{"s":"images/p-70.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-70.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-41.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":3,"r":2,"cols":5,"rows":5}],
     naver: "2669964956", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669964956 · 전용 53.58㎡(16.2평) · 공급 67.99㎡ · 7/8층 · 방 2 · 욕실 1 · 남향 · 단층", "사용승인 1993.03.29 (34년차) · 562세대 · 주차 213대(0.37/세대) · 복도식 · 개별난방(도시가스) · (주)건영", "관리비 월평균 13만 8,704원(고지 15만원) · 중개보수 최대 36만원", "입주 2027년 3월 29일 협의", "중개: 건영공인중개사사무소 강희순 · 031-667-9999 / 010-9949-5780", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(8.4km, TMAP) · 사진 6장"]
@@ -1789,7 +1767,7 @@ const LISTINGS = [
     feat: ["아파트", "신축", "풀옵션"],
     desc: "브레인시티2BL 213동 3층 남서향 59.96㎡(18.1평). 시스템에어컨 4대 등 풀옵션, 초등학교 1분 거리.",
     note: "전매제한 단지예요(거래가능일 2026-07-18). 관리비는 상세에 표기돼 있지 않아요.", warn: null,
-    photos: [{"s":"images/p-71.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":1,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-41.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":2,"r":3,"cols":5,"rows":5}],
     naver: "2669642120", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669642120 · 전용 59.96㎡(18.1평) · 공급 81.89㎡ · 3/19층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2026.07.29 (1년차) · 1,700세대 · 주차 2,346대(1.38/세대) · 계단식 · 지역난방(열병합) · 로제비앙건설", "관리비: 상세 표기 없음(확인 어려움) · 중개보수 최대 48만원 · 전매제한(거래가능일 2026-07-18)", "입주 즉시 입주 협의", "중개: 대광스타공인중개사사무소 최현희 · 031-666-6071 / 010-4900-8955", "12-26 네이버 부동산에서 확인 · 성모병원 차량 18분(7.1km, TMAP) · 사진 4장"]
@@ -1802,7 +1780,7 @@ const LISTINGS = [
     feat: ["아파트", "신축", "반전세"],
     desc: "브레인시티2BL 211동 27층 남서향 84.99㎡(25.7평) 반전세. 인기 A타입, 시스템에어컨 4대, 중문·드레스룸·팬트리.",
     note: "전매제한 단지예요(거래가능일 2026-07-18).", warn: null,
-    photos: [{"s":"images/p-71.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":3,"r":2,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":2,"r":3,"cols":4,"rows":4},{"s":"images/p-71.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-41.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-41.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":2,"r":0,"cols":5,"rows":5}],
     naver: "2664702934", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2664702934 · 전용 84.99㎡(25.7평) · 공급 115.09㎡ · 27/35층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2026.07.29 (1년차) · 1,700세대 · 주차 2,346대(1.38/세대) · 계단식 · 지역난방(열병합) · 로제비앙건설", "정액관리비 18만 9,000원 · 중개보수 최대 48만원 · 전매제한(거래가능일 2026-07-18)", "입주 2026년 10월 10일 협의", "중개: 브레인퀸공인중개사사무소 김내희 · 031-662-4983 / 010-4827-7516", "12-26 네이버 부동산에서 확인 · 성모병원 차량 18분(7.1km, TMAP) · 사진 10장(원본 14장 중)"]
@@ -1815,7 +1793,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급", "즉시 입주"],
     desc: "평택뉴비전엘크루 104동 저층 남동향 74.83㎡(22.6평). 시스템에어컨 2대, 전망 좋음, 시청·스타필드·상권 인접.",
     note: null, warn: ["융자금 시세대비 30% 이상"],
-    photos: [{"s":"images/p-72.jpg","c":1,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-42.jpg","c":3,"r":0,"cols":5,"rows":5}],
     naver: "2669735125", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669735125 · 전용 74.83㎡(22.6평) · 공급 98.03㎡ · 저층/27층 · 방 3 · 욕실 2 · 남동향 · 단층", "사용승인 2021.10.26 (6년차) · 1,396세대 · 주차 1,675대(1.2/세대) · 계단식 · 개별난방(도시가스) · 대우조선해양건설", "관리비 월평균 18만 9,122원(고지 18만원) · 중개보수 최대 42만원", "입주 즉시 입주 협의", "중개: SK미소공인중개사사무소 백남정 · 031-657-1122 / 010-8896-1182", "12-26 네이버 부동산에서 확인 · 성모병원 차량 17분(7.8km, TMAP) · 사진 1장"]
@@ -1828,7 +1806,7 @@ const LISTINGS = [
     feat: ["아파트", "도시형생활주택", "즉시 입주"],
     desc: "팽성읍 화이트캐슬1단지 저층 남서향 83.42㎡(25.2평). 조용한 저층 단지, 주차 여유, 즉시 입주 협의. 캠프 험프리스 인근.",
     note: "네이버에 아파트로 분류되지만 도시형생활주택(저층 다세대·렌탈하우스) 단지예요.", warn: null,
-    photos: [{"s":"images/p-72.jpg","c":2,"r":0,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":0,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":1,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":0,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":2,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":3,"r":2,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-42.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":3,"r":2,"cols":5,"rows":5}],
     naver: "2669457811", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669457811 · 전용 83.42㎡(25.2평) · 공급 91.74㎡ · 저층/3층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2006.12.07 (21년차) · 51세대 · 주차 61대(1.19/세대) · 계단식 · 개별난방(도시가스) · (주)성영종합건설", "고지 관리비 7만원 · 중개보수 최대 30만원", "입주 즉시 입주 협의", "중개: 크라운험프리스공인중개사사무소 박정균 · 031-658-7368 / 010-3420-3897", "12-26 네이버 부동산에서 확인 · 성모병원 차량 16분(9.7km, TMAP) · 사진 10장(원본 13장 중)"]
@@ -1841,7 +1819,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급"],
     desc: "소사벌 반도유보라아이비파크1단지 중층 남향 74.93㎡(22.7평). 탁 트인 뷰, 관리 잘 된 깨끗한 집. 5월 7일 협의 입주.",
     note: null, warn: null,
-    photos: [{"s":"images/p-72.jpg","c":0,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":1,"r":3,"cols":4,"rows":4},{"s":"images/p-72.jpg","c":2,"r":3,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-42.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":1,"r":3,"cols":5,"rows":5}],
     naver: "2664276298", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2664276298 · 전용 74.93㎡(22.7평) · 공급 98.76㎡ · 중층/24층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2016.12.23 (11년차) · 630세대 · 주차 760대(1.2/세대) · 계단식 · 지역난방(열병합) · 반도건설", "관리비 월평균 26만 7,395원(고지 27만원) · 중개보수 최대 66만원", "입주 2027년 5월 7일 협의", "중개: 반도클래스공인중개사사무소 윤경옥 · 031-656-0061 / 010-2499-4836", "12-26 네이버 부동산에서 확인 · 성모병원 차량 12분(4.4km, TMAP) · 사진 3장"]
@@ -1854,7 +1832,7 @@ const LISTINGS = [
     feat: ["아파트", "신축급", "대단지"],
     desc: "지제역더샵센트럴시티 109동 저층 남향 84.92㎡(25.7평) 반전세. 정남향, 중문·시스템에어컨 5대, 4억 무융자.",
     note: null, warn: null,
-    photos: [{"s":"images/p-72.jpg","c":3,"r":3,"cols":4,"rows":4},{"s":"images/p-73.jpg","c":0,"r":0,"cols":4,"rows":4}],
+    photos: [{"s":"images/p-42.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":3,"r":3,"cols":5,"rows":5}],
     naver: "2669563909", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2669563909 · 전용 84.92㎡(25.7평) · 공급 110.58㎡ · 저층/27층 · 방 3 · 욕실 2 · 남향 · 단층", "사용승인 2022.04.25 (5년차) · 1,999세대 · 주차 2,502대(1.25/세대) · 계단식 · 지역난방(열병합) · 포스코건설", "관리비 월평균 29만 9,184원(고지 20만원) · 중개보수 최대 78만원", "입주 2027년 2월 하순 협의", "중개: 코너센시티이현이공인중개사사무소 이현이 · 031-664-2991 / 010-6611-2991", "12-26 네이버 부동산에서 확인 · 성모병원 차량 4분(1.8km, TMAP) · 사진 2장"]
@@ -1871,6 +1849,188 @@ const LISTINGS = [
     naver: "2667535325", dabang: null,
     extraTitle: "상세 확인 내용",
     extra: ["네이버 매물번호 2667535325 · 전용 76.34㎡(23.1평) · 공급 99.39㎡ · 테라스형(2층)/25층 · 방 3 · 욕실 2 · 남서향 · 단층", "사용승인 2025.06.11 (2년차) · 986세대 · 주차 1,186대(1.2/세대) · 계단식 · 개별난방(도시가스) · 건영", "관리비 월평균 20만 7,840원(고지 14만원) · 중개보수 최대 39만원", "입주 즉시 입주 협의 · 99T 테라스형은 2층 세대", "중개: 공도센트럴파크공인중개사사무소 김이준 · 031-618-3337 / 010-5778-3733", "12-26 네이버 부동산에서 확인 · 성모병원 차량 28분(11.8km, TMAP) · 사진 0장(등록된 사진 없음)"]
+  },
+  {
+    id: "ZB-51847039", name: "용이동 460-10 테라스 준신축", addr: "평택시 용이동 460-10", deposit: "5,000", rent: 81,
+    fee: "관리비 9만", area: "전용 80㎡ · 24.2평", floor: "4/4층", drive: 22,
+    rooms: "방 3 · 욕실 2", build: "2022.09", parking: "주차 4대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["테라스", "주인세대", "준신축", "풀옵션"],
+    desc: "남향 · 허위매물 절대 NO!! 100% 직접 찍어온 실매물만 중개합니다. 물건 자체가 다르고 임대인분들과 조율의 폭이 클 수 밖에 없습니다. 전,월세 모두 고객님 조건에 다 맞춰드리겠습니다(۶•̀ᴗ•́)…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-42.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-42.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":3,"r":2,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51847039",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51847039 · 전용 80㎡(24.2평) · 4/4층 · 쓰리룸 · 욕실 2 · 남향 · 다가구주택", "사용승인 2022.09.29 · 주차 4대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대, 전자레인지", "중개: 하이부동산공인중개사사무소 심혜진 · 0316922224", "12-27 직방에서 확인 · 성모병원 차량 22분(7.9km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51845946", name: "고덕동 2269-5 복층 테라스", addr: "평택시 고덕동 2269-5", deposit: "1,000", rent: 170,
+    fee: "관리비 10만", area: "전용 60㎡ · 18.1평", floor: "4/4층 복층", drive: 16,
+    rooms: "방 2 · 욕실 2", build: "2022", parking: "주차 5대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["복층 테라스", "풀옵션"],
+    desc: "남향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 삼성도보권 구조 : 복층 투룸 화장실2 테라스 층수 : 4층 임대조건: 보증…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-43.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-43.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":2,"r":1,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51845946",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51845946 · 전용 60㎡(18.1평) · 4/4층 · 투룸 · 욕실 2 · 남향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 싱크대, 신발장, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-27 직방에서 확인 · 성모병원 차량 16분(6.2km, TMAP) · 사진 19장"]
+  },
+  {
+    id: "ZB-51841810", name: "고덕동 1950-5 복층 테라스 (500/180)", addr: "평택시 고덕동 1950-5", deposit: "500", rent: 180,
+    fee: "관리비 10만", area: "전용 75㎡ · 22.7평", floor: "4/4층 복층", drive: 19,
+    rooms: "방 3 · 욕실 2", build: "2022", parking: "주차 5대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "풀옵션"],
+    desc: "남향 · 고객님의 소중한 보금자리 찾기를 정성껏 도와드리겠습니다. 미공개 매물 다양합니다 고덕우리 부동산 실매물보장 대략위치 : 고덕1단계, 고덕자이 아파트 인근 구조 : 주인세대, 쓰리룸 화장실2 복층…",
+    note: "같은 주소(평택시 고덕동 1950-5)에 다른 매물 1건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-44.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":2,"r":4,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51841810",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51841810 · 전용 75㎡(22.7평) · 4/4층 · 쓰리룸 · 욕실 2 · 남향 · 단독주택", "사용승인 2022 · 주차 5대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대, 옷장", "중개: 고덕우리공인중개사사무소 김미리 · 01022265825", "12-27 직방에서 확인 · 성모병원 차량 19분(6.9km, TMAP) · 사진 15장"]
+  },
+  {
+    id: "ZB-51843249", name: "고덕동 2484-1 복층 테라스 (1,000/181)", addr: "평택시 고덕동 2484-1", deposit: "1,000", rent: 181,
+    fee: "관리비 9만", area: "전용 56.02㎡ · 16.9평", floor: "4/4층 복층", drive: 22,
+    rooms: "방 3 · 욕실 3", build: "2023.07", parking: "주차 4대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["복층 테라스", "주인세대", "풀옵션"],
+    desc: "북향 · 매물의 특징 - 함박산공원 근처 ⁃ 풀옵션 에어컨, 냉장고, 세탁기, 싱크대 등이 옵션입니다! 관리비 90,000원 (정액관리비, 직전 3개월 기준) - 일반(공용)관리비, 공동전기료, 공동수도료…",
+    note: "같은 주소(평택시 고덕동 2484-1)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-44.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-44.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":2,"r":3,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51843249",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51843249 · 전용 56.02㎡(16.9평) · 4/4층 · 쓰리룸 · 욕실 3 · 북향 · 단독주택", "사용승인 2023.7.17 · 주차 4대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 신발장, 싱크대", "중개: 왕대박공인중개사사무소 강애경 · 0316642300", "12-27 직방에서 확인 · 성모병원 차량 22분(7.9km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51808863", name: "통복동 92-16", addr: "평택시 통복동 92-16", deposit: "1,000", rent: 60,
+    fee: "관리비 없음", area: "전용 65㎡ · 19.7평", floor: "2/3층", drive: 9,
+    rooms: "방 3 · 욕실 1", build: "1976.07", parking: "주차 없음 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: [],
+    desc: "남서향 · 탑예스OK부동산입니다. 평택역 농협중앙사거리 우리은행 맞은편 가족입주 오래거주하실분 원하심 2년계약 직접 촬영한실매물사진입니다. 임대조건 보증금 1000만원 월세 60만원 ( 관리비없음 ) 가족입…",
+    note: null, warn: ["반려동물 불가"],
+    photos: [{"s":"images/p-45.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-45.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":4,"r":1,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51808863",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51808863 · 전용 65㎡(19.7평) · 2/3층 · 쓰리룸 · 욕실 1 · 남서향 · 근린생활시설", "사용승인 1976.07.14 · 주차 정보 없음대 · 엘리베이터 있음 · 옵션 가스레인지", "중개: 탑예스OK부동산공인중개사사무소 유태근 · 0316924479", "12-27 직방에서 확인 · 성모병원 차량 9분(2.5km, TMAP) · 사진 17장"]
+  },
+  {
+    id: "ZB-51853091", name: "용이동 447-3", addr: "평택시 용이동 447-3", deposit: "500", rent: 61,
+    fee: "관리비 9만", area: "전용 56.2㎡ · 17.0평", floor: "3/4층", drive: 22,
+    rooms: "방 2 · 욕실 1", build: "2012.03", parking: "주차 11대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: [],
+    desc: "서향 · 허위 매물? 낚시 매물? 저희는 그런 거 안 합니다. 직접 거주한다는 마음으로 소개드립니다. 양심 있고 신뢰감 있는 ‘럭키부동산’입니다. 용이동 관리 물건 최다 보유! 터줏대감 소장님 + MZ 직…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-46.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":4,"r":3,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51853091",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51853091 · 전용 56.2㎡(17.0평) · 3/4층 · 투룸 · 욕실 1 · 서향 · 다가구주택", "사용승인 20120330 · 주차 11대 · 엘리베이터 있음 · 옵션 없음", "중개: 럭키공인중개사사무소 박종순 · 0316922502", "12-27 직방에서 확인 · 성모병원 차량 22분(7.8km, TMAP) · 사진 10장"]
+  },
+  {
+    id: "ZB-51847021", name: "용이동 445-7", addr: "평택시 용이동 445-7", deposit: "500", rent: 71,
+    fee: "관리비 9만", area: "전용 52.89㎡ · 16.0평", floor: "3/4층", drive: 22,
+    rooms: "방 2 · 욕실 1", build: "2011.12", parking: "주차 13대", moveIn: "입주 2027-01-22",
+    badge: "12-27 직방 새로 찾음",
+    feat: [],
+    desc: "남향 · 허위매물 절대 NO!! 100% 직접 찍어온 실매물만 중개합니다. 물건 자체가 다르고 임대인분들과 조율의 폭이 클 수 밖에 없습니다. 전,월세 모두 고객님 조건에 다 맞춰드리겠습니다(۶•̀ᴗ•́)…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-46.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-46.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":0,"r":1,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51847021",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51847021 · 전용 52.89㎡(16.0평) · 3/4층 · 투룸 · 욕실 1 · 남향 · 다가구주택", "사용승인 2011.12.21 · 주차 13대 · 엘리베이터 없음 · 옵션 없음", "중개: 하이부동산공인중개사사무소 심혜진 · 0316922224", "12-27 직방에서 확인 · 성모병원 차량 22분(8.0km, TMAP) · 사진 11장"]
+  },
+  {
+    id: "ZB-51856206", name: "합정동 727-7 (500/76)", addr: "평택시 합정동 727-7", deposit: "500", rent: 76,
+    fee: "관리비 9만", area: "전용 63㎡ · 19.1평", floor: "2/4층", drive: 11,
+    rooms: "방 2 · 욕실 1", build: "2016.11", parking: "주차 11대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["풀옵션"],
+    desc: "남향 · 평택역 / 성동초인근 채광좋은 남향방 넓은 투룸,,추천매물 풀옵션 [티비 냉장고 세탁기 에어컨 옷장 가스쿡탑 전자도어락등] 대중교통 및 편의시설 이용 편리해요 [영화관 우체국 약국 병원 농협 편의…",
+    note: "같은 주소(평택시 합정동 727-7)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-47.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-47.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":0,"r":0,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51856206",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51856206 · 전용 63㎡(19.1평) · 2/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 2016.11.15 · 주차 11대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 옷장, 가스레인지, 신발장, 싱크대", "중개: 이룸합동공인중개사사무소 김영운 · 0316528013", "12-27 직방에서 확인 · 성모병원 차량 11분(2.9km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51856354", name: "합정동 727-7 (500/76)", addr: "평택시 합정동 727-7", deposit: "500", rent: 76,
+    fee: "관리비 9만", area: "전용 62.8㎡ · 19.0평", floor: "2/4층", drive: 11,
+    rooms: "방 2 · 욕실 1", build: "2016.11", parking: "주차 11대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["풀옵션"],
+    desc: "남향 · 평택역 / 성동초 인근 풀옵션 [티비 냉장고 세탁기 에어컨 가스쿡탑 옷장등] 채광좋은 남향방 [밝고 환해요] 거실 넓게 잘 빠진 투룸! 깔끔한 인테리어 대중교통 및 편의시설 이용 편리해요[농협 우…",
+    note: "같은 주소(평택시 합정동 727-7)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-48.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":0,"r":4,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51856354",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51856354 · 전용 62.8㎡(19.0평) · 2/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 20161115 · 주차 11대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대, 옷장", "중개: 이룸합동공인중개사사무소 김영운 · 0316528013", "12-27 직방에서 확인 · 성모병원 차량 11분(2.9km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51856799", name: "합정동 727-7 (500/76)", addr: "평택시 합정동 727-7", deposit: "500", rent: 76,
+    fee: "관리비 9만", area: "전용 63㎡ · 19.1평", floor: "2/4층", drive: 11,
+    rooms: "방 2 · 욕실 1", build: "2016.11", parking: "주차 11대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["풀옵션"],
+    desc: "남향 · 평택역.성동초 인근에 위치, 넓고..깔끔한 투룸.. 채광좋은 남향방 풀옵션 티비.냉장고.세탁기.에어컨.옷장.디지털도어락등 대중교통 및 생활편의시설 이용 편리한동네 1층 주차장.cctv설치.승강기설치",
+    note: "같은 주소(평택시 합정동 727-7)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-48.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-48.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":0,"r":3,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51856799",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51856799 · 전용 63㎡(19.1평) · 2/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 20161115 · 주차 11대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 가스레인지, 신발장, 옷장, 싱크대, 세탁기", "중개: 이룸합동공인중개사사무소 김영운 · 0316528013", "12-27 직방에서 확인 · 성모병원 차량 11분(2.9km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51856884", name: "합정동 727-7 (500/76)", addr: "평택시 합정동 727-7", deposit: "500", rent: 76,
+    fee: "관리비 9만", area: "전용 56.2㎡ · 17.0평", floor: "2/4층", drive: 11,
+    rooms: "방 2 · 욕실 1", build: "2016.11", parking: "주차 11대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: [],
+    desc: "남향 · 큰 거실+ 방2개+ 주방+ 화장실+ 베란다 풀옵션, 옷장장 완비 !! 1층의 넓은 주차장 제공, 편리한 엘리베이터, CCTV 설치 !!, 이중보안 잠금장치 !! 생활편의시설 다양합니다... (편의…",
+    note: "같은 주소(평택시 합정동 727-7)에 다른 매물 3건 더 있어요(호실·중개사 다를 수 있음).", warn: null,
+    photos: [{"s":"images/p-49.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-49.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":4,"r":0,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51856884",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51856884 · 전용 56.2㎡(17.0평) · 2/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 20161115 · 주차 11대 · 엘리베이터 있음 · 옵션 없음", "중개: 평택이룸공인중개사사무소 오미화 · 0316527830", "12-27 직방에서 확인 · 성모병원 차량 11분(2.9km, TMAP) · 사진 14장"]
+  },
+  {
+    id: "ZB-51849955", name: "지산동 864-48", addr: "평택시 지산동 864-48", deposit: "500", rent: 80,
+    fee: "관리비 6만", area: "전용 59.51㎡ · 18.0평", floor: "6/6층", drive: 23,
+    rooms: "방 2 · 욕실 1", build: "2013.11", parking: "주차 8대 · 엘리베이터", moveIn: "입주 2026-12-31",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["풀옵션"],
+    desc: "남향 · ━━━ 이지스 공인중개사 ━━━ 고객님 마음에 쏙 드는!! 행복하게 살 수 있는 집!! 끝까지 찾아드립니다 약속드립니다. 허위매물 0% (100% 실사!!!) 금액 조절 최대한으로 해드릴게요 좋은…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-50.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":0,"r":2,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-50.jpg","c":4,"r":4,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51849955",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51849955 · 전용 59.51㎡(18.0평) · 6/6층 · 투룸 · 욕실 1 · 남향 · 오피스텔", "사용승인 20131105 · 주차 8대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 가스레인지, 신발장, 싱크대", "중개: 이지스부동산공인중개사무소 이지성 · 03180548942", "12-27 직방에서 확인 · 성모병원 차량 23분(8.3km, TMAP) · 사진 20장"]
+  },
+  {
+    id: "ZB-51856733", name: "신장동 101-1", addr: "평택시 신장동 101-1", deposit: "1,000", rent: 80,
+    fee: "관리비 5만", area: "전용 53.06㎡ · 16.1평", floor: "3/5층", drive: 25,
+    rooms: "방 3 · 욕실 1", build: "2015.07", parking: "주차 8대 · 엘리베이터",
+    badge: "12-27 직방 새로 찾음",
+    feat: [],
+    desc: "동향 · 착한월세 귀하기까지 주차공간이 주위에도 많아요 마트앞이라 편해요 주변에 편의시설이 모여있어요 시내버스도 입구에 옵니다",
+    note: null, warn: null,
+    photos: [{"s":"images/p-51.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":3,"r":0,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":4,"r":0,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":0,"r":1,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":1,"r":1,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":2,"r":1,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":3,"r":1,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":4,"r":1,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":0,"r":2,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51856733",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51856733 · 전용 53.06㎡(16.1평) · 3/5층 · 쓰리룸 · 욕실 1 · 동향 · 공동주택 다세대", "사용승인 20150727 · 주차 8대 · 엘리베이터 있음 · 옵션 가스레인지, 싱크대, 신발장", "중개: 랜드공인중개사사무소 박홍순 · 0316636678", "12-27 직방에서 확인 · 성모병원 차량 25분(9.8km, TMAP) · 사진 11장"]
+  },
+  {
+    id: "ZB-51594395", name: "비전동 758-4", addr: "평택시 비전동 758-4", deposit: "1,000", rent: 81,
+    fee: "관리비 9만", area: "전용 56.2㎡ · 17.0평", floor: "2/4층", drive: 13,
+    rooms: "방 2 · 욕실 1", build: "2016.09", parking: "주차 10대 · 엘리베이터", moveIn: "즉시 입주 가능",
+    badge: "12-27 직방 새로 찾음",
+    feat: ["즉시 입주", "풀옵션"],
+    desc: "남향 · 비전동 평여중, KT앞에 위치한 추천 투룸 깔끔투룸, 채광좋은 투룸, 1:1의 넓은 주차장, 셔틀가능 풀옵션!! 에어컨, 냉장고, 세탁기, tv, 가스레인지, 신발장, 싱크대 등 평택전지역이용가능…",
+    note: null, warn: null,
+    photos: [{"s":"images/p-51.jpg","c":1,"r":2,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":2,"r":2,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":3,"r":2,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":4,"r":2,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":0,"r":3,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":1,"r":3,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":2,"r":3,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":3,"r":3,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":4,"r":3,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":0,"r":4,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":1,"r":4,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":2,"r":4,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":3,"r":4,"cols":5,"rows":5},{"s":"images/p-51.jpg","c":4,"r":4,"cols":5,"rows":5},{"s":"images/p-52.jpg","c":0,"r":0,"cols":5,"rows":5},{"s":"images/p-52.jpg","c":1,"r":0,"cols":5,"rows":5},{"s":"images/p-52.jpg","c":2,"r":0,"cols":5,"rows":5},{"s":"images/p-52.jpg","c":3,"r":0,"cols":5,"rows":5}],
+    naver: null, dabang: null, zigbang: "51594395",
+    extraTitle: "상세 확인 내용",
+    extra: ["직방 매물번호 51594395 · 전용 56.2㎡(17.0평) · 2/4층 · 투룸 · 욕실 1 · 남향 · 단독주택", "사용승인 20160906 · 주차 10대 · 엘리베이터 있음 · 옵션 에어컨, 냉장고, 세탁기, 인덕션, 싱크대, 신발장, 옷장", "중개: 이룸공인중개사사무소 최정례 · 0316585880", "12-27 직방에서 확인 · 성모병원 차량 13분(3.5km, TMAP) · 사진 18장"]
   }
 ];
 
@@ -2586,6 +2746,12 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") lbStep(-1);
   else if (e.key === "ArrowRight") lbStep(1);
 });
+
+const savedUpdated = localStorage.getItem("housing_last_updated");
+if (savedUpdated) {
+  const ul = document.getElementById("updated-line");
+  if (ul) ul.textContent = "마지막 업데이트: " + savedUpdated + " (1시간마다 자동 확인) · 사진 있는 매물 95곳 · 테라스 아파트(사진 없음) 1곳";
+}
 
 render();
 syncSortChips();
